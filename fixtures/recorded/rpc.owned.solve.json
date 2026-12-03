@@ -1,0 +1,44 @@
+{
+ "meta": {
+  "key": "rpc.owned.solve",
+  "url": "synthetic://demo-wallet",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:32:32Z",
+  "note": "SYNTHETIC fixture: a made-up 12,000,000 Solve balance, labelled as such everywhere it appears"
+ },
+ "body": {
+  "jsonrpc": "2.0",
+  "result": {
+   "context": {
+    "slot": 0
+   },
+   "value": [
+    {
+     "pubkey": "DemoTokenAccount1111111111111111111111111",
+     "account": {
+      "data": {
+       "parsed": {
+        "info": {
+         "tokenAmount": {
+          "amount": "12000000000000",
+          "decimals": 6,
+          "uiAmount": 12000000.0,
+          "uiAmountString": "12000000"
+         }
+        },
+        "type": "account"
+       },
+       "program": "spl-token",
+       "space": 165
+      },
+      "executable": false,
+      "lamports": 2039280,
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "rentEpoch": 0
+     }
+    }
+   ]
+  },
+  "id": 1
+ }
+}

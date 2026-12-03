@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "key": "jup.quote.ant.3000",
+  "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=26537377&slippageBps=500",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:53Z",
+  "note": "ANT: sell $3,000 worth at record time"
+ },
+ "body": {
+  "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+  "inAmount": "26537377",
+  "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "outAmount": "2995041626",
+  "otherAmountThreshold": "2845289545",
+  "swapMode": "ExactIn",
+  "slippageBps": 500,
+  "platformFee": null,
+  "priceImpactPct": "0.0005420793839886529789180375",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "8Md1op47WS2gUbddVMHF4HnoRcenjWGqQCc2uocVKpqR",
+     "label": "Meteora DLMM",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "inAmount": "10084189",
+     "outAmount": "8110619",
+     "updateContextSlot": "476853392"
+    },
+    "percent": 38,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "D7sZfY6mrfjdauaXhaRzhL7QNzWVjXtkLScQNMXJqc2p",
+     "label": "GoonFi V2",
+     "inputMint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "8110619",
+     "outAmount": "1138110396",
+     "updateContextSlot": "476853508"
+    },
+    "percent": 100,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "3ap7C5HhsEGtN1tkz5ZCKE76wcVP9gA6peFa12TEY9Lf",
+     "label": "GoonFi V2",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "16453188",
+     "outAmount": "1856931230",
+     "updateContextSlot": "476853506"
+    },
+    "percent": 62,
+    "bps": null
+   }
+  ],
+  "contextSlot": 476853510,
+  "timeTaken": 0.024106685,
+  "swapUsdValue": "2993.159331123845681883508",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "2993157255",
+    "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1": "2992054941",
+    "HwUtFGRqg351BNJjtzkXnzG82bUeDcYMR2ZtXktqhpFo": "Pair insufficient liquidity"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0,
+  "additionalIntermediateTokens": [
+   "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+   "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+  ]
+ }
+}

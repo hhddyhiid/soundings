@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "key": "jup.quote.solve.1000000",
+  "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=7979820022230820&slippageBps=500",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:05Z",
+  "note": "Solve: sell $1,000,000 worth at record time"
+ },
+ "body": {
+  "inputMint": "DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus",
+  "inAmount": "7979820022230820",
+  "outputMint": "So11111111111111111111111111111111111111112",
+  "outAmount": "1325626677115",
+  "otherAmountThreshold": "1259345343260",
+  "swapMode": "ExactIn",
+  "slippageBps": 500,
+  "platformFee": null,
+  "priceImpactPct": "0.9082593631800405322195270475",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "H7YSSMLeyUjHQ77TArFt9RDksMMRDo9MwcsrvQPA7hTU",
+     "label": "Pump.fun Amm",
+     "inputMint": "DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus",
+     "outputMint": "So11111111111111111111111111111111111111112",
+     "inAmount": "7979820022230820",
+     "outAmount": "1325626677115",
+     "updateContextSlot": "476853283"
+    },
+    "percent": 100,
+    "bps": null
+   }
+  ],
+  "contextSlot": 476853285,
+  "timeTaken": 4.2717e-05,
+  "swapUsdValue": "91803.701913961066354100412",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "Not used RG: FullLiquidIntermediate, contains ALT: true",
+    "H7YSSMLeyUjHQ77TArFt9RDksMMRDo9MwcsrvQPA7hTU": "1325626677115"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0
+ }
+}

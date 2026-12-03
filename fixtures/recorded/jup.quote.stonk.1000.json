@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "key": "jup.quote.stonk.1000",
+  "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=15652312347807&slippageBps=500",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:41Z",
+  "note": "STONK: sell $1,000 worth at record time"
+ },
+ "body": {
+  "inputMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+  "inAmount": "15652312347807",
+  "outputMint": "So11111111111111111111111111111111111111112",
+  "outAmount": "14411266141",
+  "otherAmountThreshold": "13690702834",
+  "swapMode": "ExactIn",
+  "slippageBps": 500,
+  "platformFee": null,
+  "priceImpactPct": "0.0031178489434055029940752151",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
+     "label": "Whirlpool",
+     "inputMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "15652312347807",
+     "outAmount": "997256135",
+     "updateContextSlot": "476853444"
+    },
+    "percent": 100,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "label": "BisonFi",
+     "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "outputMint": "So11111111111111111111111111111111111111112",
+     "inAmount": "997256135",
+     "outAmount": "14411266141",
+     "updateContextSlot": "476853447"
+    },
+    "percent": 100,
+    "bps": null
+   }
+  ],
+  "contextSlot": 476853447,
+  "timeTaken": 0.002619034,
+  "swapUsdValue": "996.6040321307794017157479",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX": "14401736036",
+    "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "14404181572",
+    "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "998214139"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0,
+  "additionalIntermediateTokens": [
+   "DC6HP2A7SUy49WeazfeWgbwxVpzKdEPuB46mtb7XBzWx",
+   "FFT4bgyrvzyB5TKAziLkAzBj8mboduzJeDdZ27TU4FHm"
+  ]
+ }
+}

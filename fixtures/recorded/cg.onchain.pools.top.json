@@ -1,0 +1,16 @@
+{
+ "meta": {
+  "key": "cg.onchain.pools.top",
+  "url": "https://api.coingecko.com/api/v3/onchain/networks/solana/pools?page=1&sort=h24_volume_usd_desc",
+  "status": 401,
+  "fetched_at": "2026-12-03T05:28:18Z",
+  "note": "universe source B"
+ },
+ "body": {
+  "status": {
+   "timestamp": "2026-12-03T05:28:18.650Z",
+   "error_code": 401,
+   "error_message": "Requests without API key are not allowed for this endpoint. Sign up for an API plan at: https://www.coingecko.com/en/api/pricing."
+  }
+ }
+}

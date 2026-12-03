@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "key": "jup.quote.ant.3000000",
+  "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=26537376830&slippageBps=500",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:28:01Z",
+  "note": "ANT: sell $3,000,000 worth at record time"
+ },
+ "body": {
+  "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+  "inAmount": "26537376830",
+  "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "outAmount": "2599983533130",
+  "otherAmountThreshold": "2469984356474",
+  "swapMode": "ExactIn",
+  "slippageBps": 500,
+  "platformFee": null,
+  "priceImpactPct": "0.1326578168589528215957588915",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "3p56hq3LRGtzREyEqfr7RxTt9v4UHiTezY6YLpw4kM3E",
+     "label": "Meteora DLMM",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "4776727824",
+     "outAmount": "460056933763",
+     "updateContextSlot": "476853371"
+    },
+    "percent": 18,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+     "label": "Meteora DLMM",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "2122990144",
+     "outAmount": "235256317669",
+     "updateContextSlot": "476853532"
+    },
+    "percent": 8,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+     "label": "Raydium CLMM",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "19637658862",
+     "outAmount": "1904670281698",
+     "updateContextSlot": "476853494"
+    },
+    "percent": 74,
+    "bps": null
+   }
+  ],
+  "contextSlot": 476853546,
+  "timeTaken": 0.098953052,
+  "swapUsdValue": "2598349.52055401044685726754",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1": "AnchorError { error_name: \"NotEnoughTickArrayAccount\", error_code_number: 6027, error_msg: \"Not enought tick array account\", error_origin: None, compared_values: None }",
+    "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "27774558058"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0,
+  "additionalIntermediateTokens": [
+   "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL"
+  ]
+ }
+}

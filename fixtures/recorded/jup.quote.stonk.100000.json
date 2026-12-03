@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "key": "jup.quote.stonk.100000",
+  "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=1565231234780738&slippageBps=500",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:46Z",
+  "note": "STONK: sell $100,000 worth at record time"
+ },
+ "body": {
+  "inputMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+  "inAmount": "1565231234780738",
+  "outputMint": "So11111111111111111111111111111111111111112",
+  "outAmount": "1365250264304",
+  "otherAmountThreshold": "1296987751089",
+  "swapMode": "ExactIn",
+  "slippageBps": 500,
+  "platformFee": null,
+  "priceImpactPct": "0.0547585587486665197045218557",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+     "label": "Whirlpool",
+     "inputMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "outputMint": "So11111111111111111111111111111111111111112",
+     "inAmount": "813920242086002",
+     "outAmount": "706273802606",
+     "updateContextSlot": "476853397"
+    },
+    "percent": 52,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
+     "label": "Whirlpool",
+     "inputMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "156523123478070",
+     "outAmount": "9670893072",
+     "updateContextSlot": "476853467"
+    },
+    "percent": 10,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "label": "BisonFi",
+     "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "outputMint": "So11111111111111111111111111111111111111112",
+     "inAmount": "9670893072",
+     "outAmount": "139726963246",
+     "updateContextSlot": "476853472"
+    },
+    "percent": 100,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+     "label": "Meteora DLMM",
+     "inputMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "outputMint": "So11111111111111111111111111111111111111112",
+     "inAmount": "594787869216666",
+     "outAmount": "519249498452",
+     "updateContextSlot": "476853441"
+    },
+    "percent": 38,
+    "bps": null
+   }
+  ],
+  "contextSlot": 476853472,
+  "timeTaken": 0.027382384,
+  "swapUsdValue": "94411.4273994740734230284608",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "Not used RG: FullLiquidIntermediate, contains ALT: true",
+    "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX": "1266986544239",
+    "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "Not used RG: FullLiquidIntermediate, contains ALT: true"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0,
+  "additionalIntermediateTokens": [
+   "DC6HP2A7SUy49WeazfeWgbwxVpzKdEPuB46mtb7XBzWx",
+   "FFT4bgyrvzyB5TKAziLkAzBj8mboduzJeDdZ27TU4FHm"
+  ]
+ }
+}

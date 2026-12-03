@@ -1,0 +1,4 @@
+# Soundings runs on the Python 3.10+ standard library.
+# The test suite needs nothing else. scripts/render_assets.py uses Pillow,
+# which is only required to regenerate the screenshots.
+# Pillow>=10  # optional, for `make assets`

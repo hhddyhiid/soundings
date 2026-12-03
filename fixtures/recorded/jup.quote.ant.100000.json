@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "key": "jup.quote.ant.100000",
+  "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=884579228&slippageBps=500",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:57Z",
+  "note": "ANT: sell $100,000 worth at record time"
+ },
+ "body": {
+  "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+  "inAmount": "884579228",
+  "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "outAmount": "99601637977",
+  "otherAmountThreshold": "94621556079",
+  "swapMode": "ExactIn",
+  "slippageBps": 500,
+  "platformFee": null,
+  "priceImpactPct": "0.002875495434229264900550544",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "3ap7C5HhsEGtN1tkz5ZCKE76wcVP9gA6peFa12TEY9Lf",
+     "label": "GoonFi V2",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "424598044",
+     "outAmount": "47815475649",
+     "updateContextSlot": "476853526"
+    },
+    "percent": 48,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+     "label": "Raydium CLMM",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "238836384",
+     "outAmount": "26882040514",
+     "updateContextSlot": "476853494"
+    },
+    "percent": 27,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+     "label": "Meteora DLMM",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "221144800",
+     "outAmount": "24904121814",
+     "updateContextSlot": "476853490"
+    },
+    "percent": 25,
+    "bps": null
+   }
+  ],
+  "contextSlot": 476853527,
+  "timeTaken": 0.045023637,
+  "swapUsdValue": "99539.041300148108912786066",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "21731426759",
+    "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1": "99047219735"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0,
+  "additionalIntermediateTokens": [
+   "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL"
+  ]
+ }
+}

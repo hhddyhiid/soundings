@@ -1,0 +1,20 @@
+{
+ "meta": {
+  "key": "gt.pool.solve",
+  "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus",
+  "status": 404,
+  "fetched_at": "2026-12-03T05:26:45Z",
+  "note": "pumpswap, ~$24M daily volume"
+ },
+ "body": {
+  "errors": [
+   {
+    "status": "404",
+    "title": "Not Found"
+   }
+  ],
+  "meta": {
+   "ref_id": "bd252042-17c8-456e-af58-a3f1412142e8"
+  }
+ }
+}

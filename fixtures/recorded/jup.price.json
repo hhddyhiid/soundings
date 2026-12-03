@@ -1,0 +1,57 @@
+{
+ "meta": {
+  "key": "jup.price",
+  "url": "https://lite-api.jup.ag/price/v3?ids=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus,B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9,6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:39Z",
+  "note": "prices + reported liquidity for the desk"
+ },
+ "body": {
+  "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": {
+   "createdAt": "2026-07-23T19:06:56Z",
+   "liquidity": 2232324.892150341,
+   "usdPrice": 0.06388832383223446,
+   "blockId": 476853429,
+   "decimals": 9,
+   "priceChange24h": 37.78157033266259
+  },
+  "6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD": {
+   "createdAt": "2026-12-03T01:15:33Z",
+   "liquidity": 97614.00052211023,
+   "usdPrice": 0.0002324145203828882,
+   "blockId": 476853430,
+   "decimals": 6,
+   "priceChange24h": 1175.2159210250904
+  },
+  "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe": {
+   "createdAt": "2026-11-04T22:07:49Z",
+   "liquidity": 4720407.128028168,
+   "usdPrice": 113.04809888391219,
+   "blockId": 476853421,
+   "decimals": 6,
+   "priceChange24h": 4.577977481189196,
+   "stockData": {
+    "id": "backpack",
+    "price": 111.367,
+    "mcap": 1480489298268.24,
+    "updatedAt": "2026-12-03T05:27:23.411Z"
+   }
+  },
+  "B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9": {
+   "createdAt": "2026-12-03T01:12:57Z",
+   "liquidity": 56519.5935918859,
+   "usdPrice": 8.324477849512846e-05,
+   "blockId": 476853428,
+   "decimals": 6,
+   "priceChange24h": 376.55605024335983
+  },
+  "DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus": {
+   "createdAt": "2026-12-03T02:04:50Z",
+   "liquidity": 101324.36771559152,
+   "usdPrice": 0.00012519292545388797,
+   "blockId": 476853422,
+   "decimals": 6,
+   "priceChange24h": 117.45575980049252
+  }
+ }
+}

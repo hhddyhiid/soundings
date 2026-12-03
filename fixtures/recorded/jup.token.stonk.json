@@ -1,0 +1,111 @@
+{
+ "meta": {
+  "key": "jup.token.stonk",
+  "url": "https://lite-api.jup.ag/tokens/v2/search?query=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:51Z",
+  "note": "token metadata / holder count"
+ },
+ "body": [
+  {
+   "id": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "name": "STONK",
+   "symbol": "STONK",
+   "icon": "https://static.datapi.jup.ag/token-icons/12b7823a6dffc95fa3f846621da55ac12f116e9605ef16f914ed231cc7e780e4.webp",
+   "decimals": 9,
+   "twitter": "https://x.com/LaunchOnSF",
+   "telegram": "https://t.me/StonkFunXyz",
+   "website": "https://www.stonkfun.xyz/",
+   "dev": "5CEbueQnq1Ym2uSSx2xXds3jQAqT1BDnkA59RZobSPAG",
+   "circSupply": 763449642.6895437,
+   "totalSupply": 763449642.6895437,
+   "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "holderCount": 117857,
+   "fdv": 48730413.50894899,
+   "mcap": 48730413.50894899,
+   "usdPrice": 0.06382924397904942,
+   "priceBlockId": 476853495,
+   "liquidity": 2232056.154690294,
+   "stats5m": {
+    "priceChange": -0.8462748681381085,
+    "holderChange": -0.02629614549402823,
+    "liquidityChange": 0.006983456202216283,
+    "volumeChange": 3.468132186450754,
+    "buyVolume": 47208.44364861613,
+    "sellVolume": 63238.81362247968,
+    "buyOrganicVolume": 1547.1969319916134,
+    "sellOrganicVolume": 13299.880806893358,
+    "numBuys": 477,
+    "numSells": 524,
+    "numTraders": 263,
+    "numOrganicBuyers": 8,
+    "numNetBuyers": 41
+   },
+   "stats1h": {
+    "priceChange": -2.039399470385895,
+    "holderChange": -0.011877391385497706,
+    "liquidityChange": -2.5248277905893906,
+    "volumeChange": -24.208918744486454,
+    "buyVolume": 510705.2308796636,
+    "sellVolume": 497235.6131167446,
+    "buyOrganicVolume": 36560.26296232419,
+    "sellOrganicVolume": 38861.934040360065,
+    "numBuys": 6674,
+    "numSells": 7320,
+    "numTraders": 1907,
+    "numOrganicBuyers": 46,
+    "numNetBuyers": 327
+   },
+   "stats6h": {
+    "priceChange": 5.612721096582988,
+    "holderChange": 1.4259896729776247,
+    "liquidityChange": 2.59955326817104,
+    "volumeChange": 1.0807577359192473,
+    "buyVolume": 5645433.044702801,
+    "sellVolume": 5601764.055505979,
+    "buyOrganicVolume": 384439.6359647793,
+    "sellOrganicVolume": 293166.43751366547,
+    "numBuys": 108315,
+    "numSells": 110515,
+    "numTraders": 14570,
+    "numOrganicBuyers": 191,
+    "numNetBuyers": 2775
+   },
+   "stats24h": {
+    "priceChange": 37.84436350333397,
+    "holderChange": 4.74967337107712,
+    "liquidityChange": 38.535286125718535,
+    "volumeChange": 59.60075574714882,
+    "buyVolume": 14236590.188115977,
+    "sellVolume": 14205901.964833727,
+    "buyOrganicVolume": 943268.0715462673,
+    "sellOrganicVolume": 838753.8343287115,
+    "numBuys": 251216,
+    "numSells": 255826,
+    "numTraders": 26523,
+    "numOrganicBuyers": 340,
+    "numNetBuyers": 5021
+   },
+   "firstPool": {
+    "id": "7a8xxAJBELDo6P9dikSYctdw6ce8F4mWr3ahcAD8Ao49",
+    "createdAt": "2026-07-23T19:06:57Z"
+   },
+   "audit": {
+    "mintAuthorityDisabled": true,
+    "freezeAuthorityDisabled": true,
+    "topHoldersPercentage": 20.40360970606119,
+    "devBalancePercentage": 0.003394221130336762,
+    "devMigrations": 11,
+    "devMints": 8483
+   },
+   "organicScore": 96.26809669745504,
+   "organicScoreLabel": "high",
+   "isVerified": true,
+   "tags": [
+    "verified"
+   ],
+   "createdAt": "2026-07-23T19:06:56Z",
+   "updatedAt": "2026-12-03T05:27:51.127231005Z"
+  }
+ ]
+}

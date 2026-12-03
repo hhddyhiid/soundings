@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Soundings depth report">
+  <style>
+    .bg { fill: #0b1220; }
+    .title { fill: #e8eefc; font: 600 40px 'Helvetica Neue', Arial, sans-serif; }
+    .sub { fill: #8fa3c4; font: 400 20px 'Helvetica Neue', Arial, sans-serif; }
+    .big { fill: #f4d58d; font: 700 34px 'Helvetica Neue', Arial, sans-serif; }
+    .sym { fill: #e8eefc; font: 600 20px 'Helvetica Neue', Arial, sans-serif; }
+    .num { fill: #e8eefc; font: 500 20px 'Helvetica Neue', Arial, sans-serif; }
+    .reported { fill: #26364f; }
+    .depth { fill: #6fd3c7; }
+    .foot { fill: #6d7f9c; font: 400 16px 'Helvetica Neue', Arial, sans-serif; }
+  </style>
+  <rect class="bg" width="1200" height="630"/>
+  <text x="60" y="80" class="title">Soundings</text>
+  <text x="60" y="116" class="sub">How deep is Solana's long tail, really?</text>
+  <text x="60" y="160" class="sub">reported liquidity (dark) vs. selling capacity before a 5% drop (light)</text>
+  <text x="60" y="205" class="big">$1.39M</text>
+  <text x="250" y="205" class="sub">of $129.62M reported liquidity can actually leave</text>
+  <text x="60" y="264" class="sym">ANT</text><rect x="200" y="250" width="32.6" height="14" rx="3" class="reported"/><rect x="200" y="266" width="6.5" height="14" rx="3" class="depth"/><text x="860" y="264" class="num">$1.29M</text><text x="1000" y="264" class="sub">22.8%</text><text x="60" y="322" class="sym">STONK</text><rect x="200" y="308" width="620.0" height="14" rx="3" class="reported"/><rect x="200" y="324" width="1.2" height="14" rx="3" class="depth"/><text x="860" y="322" class="num">$90,401</text><text x="1000" y="322" class="sub">4.8%</text><text x="60" y="380" class="sym">Solve</text><rect x="200" y="366" width="1.0" height="14" rx="3" class="reported"/><rect x="200" y="382" width="1.2" height="14" rx="3" class="depth"/><text x="860" y="380" class="num">$4,400</text><text x="1000" y="380" class="sub">2.2%</text><text x="60" y="438" class="sym">Qern</text><rect x="200" y="424" width="1.0" height="14" rx="3" class="reported"/><rect x="200" y="440" width="1.2" height="14" rx="3" class="depth"/><text x="860" y="438" class="num">$4,383</text><text x="1000" y="438" class="sub">2.2%</text><text x="60" y="496" class="sym">Buffett</text><rect x="200" y="482" width="0.6" height="14" rx="3" class="reported"/><rect x="200" y="498" width="1.2" height="14" rx="3" class="depth"/><text x="860" y="496" class="num">$2,060</text><text x="1000" y="496" class="sub">1.8%</text>
+  <text x="60" y="590" class="foot">source: Coingecko API · GeckoTerminal · Jupiter quotes · Solana RPC — every figure carries a citation in the full report</text>
+</svg>

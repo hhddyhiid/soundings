@@ -1,0 +1,25 @@
+{
+ "meta": {
+  "key": "rpc.supply.qern",
+  "url": "https://api.mainnet-beta.solana.com#getTokenSupply:6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:28:09Z",
+  "note": "base mint supply (float share of a pool)"
+ },
+ "body": {
+  "jsonrpc": "2.0",
+  "result": {
+   "context": {
+    "apiVersion": "4.4.2",
+    "slot": 476853576
+   },
+   "value": {
+    "amount": "999999970871869",
+    "decimals": 6,
+    "uiAmount": 999999970.871869,
+    "uiAmountString": "999999970.871869"
+   }
+  },
+  "id": 1
+ }
+}

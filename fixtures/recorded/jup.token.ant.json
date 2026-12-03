@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "key": "jup.token.ant",
+  "url": "https://lite-api.jup.ag/tokens/v2/search?query=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:28:03Z",
+  "note": "token metadata / holder count"
+ },
+ "body": [
+  {
+   "id": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "name": "Anthropic - Backpack Securities",
+   "symbol": "ANT",
+   "icon": "https://static.datapi.jup.ag/token-icons/adda81d7bf3cc34849142bfacea36d9eb88755a8594b9d4aae9ea1c9ba2495f6.webp",
+   "decimals": 6,
+   "dev": "6wEAMnRmjvUhEPH3WvbVQxCARSJ6AVESRZkGCa9YPq3Q",
+   "circSupply": 39412.075687,
+   "totalSupply": 39412.075687,
+   "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+   "mintAuthority": "3Q4WiKM1tey24y1fbxeoAjxZhNgQkKEiYW6ZqbAwzzPw",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "holderCount": 24148,
+   "fdv": 4449164.038585239,
+   "mcap": 4449164.038585239,
+   "usdPrice": 112.88834604701593,
+   "priceBlockId": 476853533,
+   "liquidity": 4708880.1707174545,
+   "stats5m": {
+    "priceChange": -0.18106635560046022,
+    "holderChange": 0.3699239369882373,
+    "liquidityChange": -0.7829561566352308,
+    "volumeChange": -7.093001659475158,
+    "buyVolume": 46084.23449511138,
+    "sellVolume": 79123.51779365225,
+    "buyOrganicVolume": 232.38014711194097,
+    "sellOrganicVolume": 80.87303551630589,
+    "numBuys": 359,
+    "numSells": 439,
+    "numTraders": 155,
+    "numOrganicBuyers": 5,
+    "numNetBuyers": 28
+   },
+   "stats1h": {
+    "priceChange": -1.1380790118949156,
+    "holderChange": 3.4663010411757145,
+    "liquidityChange": -1.689092631815249,
+    "volumeChange": -20.59297520377416,
+    "buyVolume": 515347.08123539726,
+    "sellVolume": 627507.8713381173,
+    "buyOrganicVolume": 53064.07420404577,
+    "sellOrganicVolume": 3741.837401561287,
+    "numBuys": 2928,
+    "numSells": 3747,
+    "numTraders": 741,
+    "numOrganicBuyers": 25,
+    "numNetBuyers": 208
+   },
+   "stats6h": {
+    "priceChange": 1.619956427894866,
+    "holderChange": 5.201707763352792,
+    "liquidityChange": 8.109078400109402,
+    "volumeChange": -45.90832953870118,
+    "buyVolume": 3869008.366075453,
+    "sellVolume": 3523319.450528467,
+    "buyOrganicVolume": 85756.45904005294,
+    "sellOrganicVolume": 29420.078766226532,
+    "numBuys": 24599,
+    "numSells": 26710,
+    "numTraders": 3562,
+    "numOrganicBuyers": 53,
+    "numNetBuyers": 691
+   },
+   "stats24h": {
+    "priceChange": 4.2823222947786075,
+    "holderChange": 16.916819986443304,
+    "liquidityChange": 22.75502393289606,
+    "volumeChange": 63.00739948485978,
+    "buyVolume": 25821423.372208234,
+    "sellVolume": 25463207.572759125,
+    "buyOrganicVolume": 336596.86235275224,
+    "sellOrganicVolume": 210258.21570566954,
+    "numBuys": 150654,
+    "numSells": 156582,
+    "numTraders": 12370,
+    "numOrganicBuyers": 177,
+    "numNetBuyers": 3741
+   },
+   "firstPool": {
+    "id": "E7VJAud9p2acsaE7rQ6M4gvNeQE1JvRvgpWQcUDuyJ4H",
+    "createdAt": "2026-11-05T13:33:46Z"
+   },
+   "audit": {
+    "topHoldersPercentage": 32.355599304824814,
+    "devMints": 1150
+   },
+   "organicScore": 90.03337055071044,
+   "organicScoreLabel": "high",
+   "isVerified": true,
+   "tags": [
+    "token-2022",
+    "verified",
+    "stocks",
+    "rwa",
+    "backpack"
+   ],
+   "createdAt": "2026-11-04T22:07:49Z",
+   "updatedAt": "2026-12-03T05:28:01.623966436Z"
+  }
+ ]
+}

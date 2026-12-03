@@ -1,0 +1,17 @@
+{
+ "meta": {
+  "key": "rpc.largest_accounts.solve",
+  "url": "https://api.mainnet-beta.solana.com#getTokenLargestAccounts:DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus",
+  "status": 429,
+  "fetched_at": "2026-12-03T05:32:32Z",
+  "note": "real refusal: public RPC throttles this method"
+ },
+ "body": {
+  "jsonrpc": "2.0",
+  "error": {
+   "code": 429,
+   "message": "Too many requests for a specific RPC call"
+  },
+  "id": 1
+ }
+}

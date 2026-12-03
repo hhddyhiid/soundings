@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "key": "jup.quote.ant.30000",
+  "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=265373768&slippageBps=500",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:56Z",
+  "note": "ANT: sell $30,000 worth at record time"
+ },
+ "body": {
+  "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+  "inAmount": "265373768",
+  "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "outAmount": "29933868872",
+  "otherAmountThreshold": "28437175429",
+  "swapMode": "ExactIn",
+  "slippageBps": 500,
+  "platformFee": null,
+  "priceImpactPct": "0.0010942651160009170937176094",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "3ap7C5HhsEGtN1tkz5ZCKE76wcVP9gA6peFa12TEY9Lf",
+     "label": "GoonFi V2",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "119418210",
+     "outAmount": "13470179197",
+     "updateContextSlot": "476853520"
+    },
+    "percent": 45,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+     "label": "Meteora DLMM",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "71650899",
+     "outAmount": "8081788266",
+     "updateContextSlot": "476853491"
+    },
+    "percent": 27,
+    "bps": null
+   },
+   {
+    "swapInfo": {
+     "ammKey": "3p56hq3LRGtzREyEqfr7RxTt9v4UHiTezY6YLpw4kM3E",
+     "label": "Meteora DLMM",
+     "inputMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inAmount": "74304659",
+     "outAmount": "8381901409",
+     "updateContextSlot": "476853371"
+    },
+    "percent": 28,
+    "bps": null
+   }
+  ],
+  "contextSlot": 476853521,
+  "timeTaken": 0.067209612,
+  "swapUsdValue": "29915.056322781279779736976",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "28725052862",
+    "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1": "29862495304"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0,
+  "additionalIntermediateTokens": [
+   "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+   "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "key": "jup.token.qern",
+  "url": "https://lite-api.jup.ag/tokens/v2/search?query=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:30Z",
+  "note": "token metadata / holder count"
+ },
+ "body": [
+  {
+   "id": "6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD",
+   "name": "Qern",
+   "symbol": "Qern",
+   "icon": "https://static.datapi.jup.ag/token-icons/9cf8a323ecf52be9474c41d751aa487146f89457474d6002e97655f2f8fdcf4b.webp",
+   "decimals": 6,
+   "twitter": "https://x.com/QernApp",
+   "website": "https://qern.io",
+   "dev": "FG8PxvFafNZ6bQGVV2sVS1FT8LZefR9Znm6xBdbyeMgb",
+   "circSupply": 999999970.871869,
+   "totalSupply": 999999970.871869,
+   "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "holderCount": 2905,
+   "fdv": 232570.82806475734,
+   "mcap": 232570.82806475734,
+   "usdPrice": 0.0002325708348391111,
+   "priceBlockId": 476853394,
+   "liquidity": 97586.4790324597,
+   "stats5m": {
+    "priceChange": -3.4615658668045195,
+    "liquidityChange": -1.223955026453559,
+    "volumeChange": 11.568219066009764,
+    "buyVolume": 211309.7423674556,
+    "sellVolume": 212025.5176205388,
+    "numBuys": 383,
+    "numSells": 384,
+    "numTraders": 21,
+    "numNetBuyers": 9
+   },
+   "stats1h": {
+    "priceChange": 35.16352269963615,
+    "liquidityChange": 22.291502839157005,
+    "volumeChange": -0.5213553014002466,
+    "buyVolume": 2383224.2562723896,
+    "sellVolume": 2362963.5049124616,
+    "numBuys": 4218,
+    "numSells": 4220,
+    "numTraders": 22,
+    "numNetBuyers": 17
+   },
+   "stats6h": {
+    "priceChange": 1176.0735898270805,
+    "holderChange": 4741.666666666666,
+    "liquidityChange": 371.3745130440236,
+    "buyVolume": 9969062.606489915,
+    "sellVolume": 9884745.518556707,
+    "numBuys": 20200,
+    "numSells": 17282,
+    "numTraders": 2907,
+    "numNetBuyers": 2907
+   },
+   "stats24h": {
+    "priceChange": 1176.0735898270805,
+    "holderChange": 4741.666666666666,
+    "liquidityChange": 371.3745130440236,
+    "buyVolume": 9969062.606489915,
+    "sellVolume": 9884745.518556707,
+    "numBuys": 20200,
+    "numSells": 17282,
+    "numTraders": 2907,
+    "numNetBuyers": 2907
+   },
+   "firstPool": {
+    "id": "9FQtFpHUzz3jqr6fRax3zkLUmBPcwM3C3fFSCheFxKyA",
+    "createdAt": "2026-12-03T01:15:41Z"
+   },
+   "audit": {
+    "mintAuthorityDisabled": true,
+    "freezeAuthorityDisabled": true,
+    "topHoldersPercentage": 31.452044828070775,
+    "devMints": 2
+   },
+   "organicScore": 0,
+   "organicScoreLabel": "low",
+   "tags": [
+    "unknown"
+   ],
+   "createdAt": "2026-12-03T01:15:33Z",
+   "updatedAt": "2026-12-03T05:27:29.921090496Z"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "key": "jup.quote.stonk.3000000",
+  "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=46956937043422144&slippageBps=500",
+  "status": 200,
+  "fetched_at": "2026-12-03T05:27:50Z",
+  "note": "STONK: sell $3,000,000 worth at record time"
+ },
+ "body": {
+  "inputMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+  "inAmount": "46956937043422144",
+  "outputMint": "So11111111111111111111111111111111111111112",
+  "outAmount": "113459900527",
+  "otherAmountThreshold": "107786905501",
+  "swapMode": "ExactIn",
+  "slippageBps": 500,
+  "platformFee": null,
+  "priceImpactPct": "0.997377314492033193243169609",
+  "routePlan": [
+   {
+    "swapInfo": {
+     "ammKey": "DuYv2AgJcdZLZrhqVaWLrEaxju9La2iuueBpKC6Z3V75",
+     "label": "Manifest",
+     "inputMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "outputMint": "So11111111111111111111111111111111111111112",
+     "inAmount": "46956937043422144",
+     "outAmount": "113459900527",
+     "updateContextSlot": "476853427"
+    },
+    "percent": 100,
+    "bps": null
+   }
+  ],
+  "contextSlot": 476853491,
+  "timeTaken": 0.002617621,
+  "swapUsdValue": "7847.6048342039391816896483",
+  "mostReliableAmmsQuoteReport": {
+   "info": {
+    "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "Not used RG: FullLiquidIntermediate, contains ALT: true",
+    "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX": "Pair insufficient liquidity"
+   }
+  },
+  "longtailMarketQuoteReport": null,
+  "useIncurredSlippageForQuoting": null,
+  "useRewards": null,
+  "loadedLongtailToken": false,
+  "instructionVersion": null,
+  "transactionVersion": 0,
+  "additionalIntermediateTokens": [
+   "DC6HP2A7SUy49WeazfeWgbwxVpzKdEPuB46mtb7XBzWx",
+   "FFT4bgyrvzyB5TKAziLkAzBj8mboduzJeDdZ27TU4FHm"
+  ]
+ }
+}
