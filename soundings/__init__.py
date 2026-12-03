@@ -12,5 +12,5 @@ quotes at increasing sizes, then publishes the gap between what the market
 reports and what it will actually absorb.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = ["__version__"]

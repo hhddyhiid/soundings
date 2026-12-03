@@ -92,6 +92,46 @@ class DemoTests(unittest.TestCase):
             self.assertIn("SYNTHETIC", report)
 
 
+class OfflineMintTests(unittest.TestCase):
+    """S-P1-12: an offline mint with no recording is a refusal, not an empty report."""
+
+    STRANGER = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+
+    def test_scan_without_a_recording_exits_two_and_names_the_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out, err = run(["scan", "--out", tmp, "--fixtures", str(FIXTURES),
+                                  "--mint", self.STRANGER])
+            self.assertEqual(code, 2)
+            self.assertIn("--live", err)
+            self.assertIn(self.STRANGER, err)
+            self.assertIn("no recorded data", err)
+            # No half-written report that could be mistaken for a measured zero.
+            self.assertFalse((Path(tmp) / "report.md").exists())
+            self.assertNotIn("No token in this sample could be measured", out)
+
+    def test_demo_without_a_recording_exits_two_as_well(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, _, err = run(["demo", "--out", tmp, "--fixtures", str(FIXTURES),
+                                "--mint", self.STRANGER])
+            self.assertEqual(code, 2)
+            self.assertIn("scan --live --mint", err)
+
+    def test_a_desk_mint_still_runs_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out, _ = run(["scan", "--out", tmp, "--fixtures", str(FIXTURES),
+                                "--mint", STONK])
+            self.assertEqual(code, 0)
+            self.assertIn("STONK", out)
+            self.assertTrue((Path(tmp) / "report.md").exists())
+
+    def test_a_malformed_mint_is_still_a_validation_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, _, err = run(["scan", "--out", tmp, "--fixtures", str(FIXTURES),
+                                "--mint", "notamint"])
+            self.assertEqual(code, 1)
+            self.assertIn("not a Solana mint address", err)
+
+
 class ServeTests(unittest.TestCase):
     def test_serve_without_report_is_a_clear_failure(self):
         with tempfile.TemporaryDirectory() as tmp:

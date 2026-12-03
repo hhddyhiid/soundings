@@ -55,6 +55,14 @@ def render_markdown(result: RunResult) -> str:
             f"shown as n/a rather than filled in: "
             f"{', '.join(t.token.symbol for t in unmeasured)}.*")
         add("")
+    no_cash = [t for t in report.tokens if t.cash_liquidity_usd is None and t.depth]
+    if no_cash:
+        names = ", ".join(t.token.symbol for t in no_cash)
+        pronoun = "It is" if len(no_cash) == 1 else "They are"
+        add(f"> *{len(no_cash)} of {len(report.tokens)} tokens ({names}) had no measurable cash-quoted "
+            f"TVL this run. {pronoun} left out of the headline totals and shown as n/a — no reported-TVL "
+            f"figure is substituted for the missing measurement.*")
+        add("")
 
     add("## Why this exists")
     add("")

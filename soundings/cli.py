@@ -43,8 +43,56 @@ def _display(path: Path) -> str:
         return str(path)
 
 
+def _missing_offline_records(mints: list[str], fixture_dir: Path | str) -> list[str]:
+    """Mints this fixture set has no recording of at all.
+
+    Only well-formed addresses are considered: a malformed one is refused by
+    the pipeline with its own message (exit 1), not reported as a missing
+    recording.
+    """
+    from .address import is_address
+    from .desk import BY_MINT
+    from .providers.fixtures import Fixtures
+
+    fixtures = Fixtures(fixture_dir)
+    missing: list[str] = []
+    for raw in mints:
+        mint = (raw or "").strip()
+        if not mint or mint in BY_MINT or not is_address(mint):
+            continue
+        slug = f"mint-{mint.lower()}"
+        if not (fixtures.has(f"gt.token_pools.{slug}") or fixtures.has(f"gt.token.{slug}")):
+            missing.append(mint)
+    return missing
+
+
+def _refuse_offline_mints(mints: list[str] | None, fixture_dir: Path | str) -> int | None:
+    """S-P1-12: an offline `--mint` with no recording is a refusal, not an empty report.
+
+    Printing "No token could be measured" and exiting 0 looks like a finished
+    scan of a token that holds nothing.  The honest answer is that this mode
+    has no data for that mint, plus the one command that does.
+    """
+    if not mints:
+        return None
+    missing = _missing_offline_records(mints, fixture_dir)
+    if not missing:
+        return None
+    print(
+        "soundings: offline mode has no recorded data for " + ", ".join(missing) + ".\n"
+        "  fixtures/recorded covers the five desk tokens only, so this run would produce an\n"
+        "  empty report that looks like a measured zero. Refusing instead.\n"
+        f"  Try: python3 -m soundings scan --live --mint {missing[0]}",
+        file=sys.stderr,
+    )
+    return 2
+
+
 def cmd_demo(args: argparse.Namespace) -> int:
     settings = Settings.from_env(mode="offline", fixture_dir=args.fixtures)
+    blocked = _refuse_offline_mints(args.mint, settings.fixture_dir)
+    if blocked is not None:
+        return blocked
     result = build_report(settings, wallet=args.wallet, symbols=args.symbol,
                           mints=args.mint, synthetic=args.synthetic)
     paths = write_outputs(result, Path(args.out))
@@ -59,6 +107,10 @@ def cmd_demo(args: argparse.Namespace) -> int:
 def cmd_scan(args: argparse.Namespace) -> int:
     mode = "live" if args.live else "offline"
     settings = Settings.from_env(mode=mode, fixture_dir=args.fixtures)
+    if not settings.live:
+        blocked = _refuse_offline_mints(args.mint, settings.fixture_dir)
+        if blocked is not None:
+            return blocked
     result = build_report(settings, wallet=args.wallet, symbols=args.symbol,
                           mints=args.mint, synthetic=args.synthetic)
     paths = write_outputs(result, Path(args.out))

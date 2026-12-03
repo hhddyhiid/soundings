@@ -86,6 +86,61 @@ class AggregateTests(unittest.TestCase):
         self.assertIn("No token", metrics.headline(metrics.aggregate([]), 0.05))
 
 
+class UnmeasuredCashTests(unittest.TestCase):
+    """S-P1-10: a headline never adds reported TVL where cash was not measured.
+
+    Reproduces the review's scenario in miniature: one token has no cash-quoted
+    TVL this run, the other was measured.  The total must cover only the one
+    that was measured, and the sentence must say so.
+    """
+
+    def reports(self):
+        return [metrics.enrich(make_report("A", depth=1_000_000, reported=6_000_000, cash=6_000_000)),
+                metrics.enrich(make_report("B", depth=90_401, reported=2_230_497, cash=None))]
+
+    def test_total_basis_counts_only_measured_cash(self):
+        agg = metrics.aggregate(self.reports())
+        self.assertEqual(agg.tokens_total, 2)
+        self.assertEqual(agg.cash_measured_count, 1)
+        self.assertEqual(agg.unmeasured_cash_symbols, ["B"])
+        self.assertEqual(agg.total_basis_liquidity_usd, 6_000_000)
+        self.assertEqual(agg.total_depth_on_cash_basis_usd, 1_000_000)
+
+    def test_the_reported_figure_survives_only_as_an_explicit_alternative(self):
+        agg = metrics.aggregate(self.reports())
+        self.assertAlmostEqual(agg.total_basis_including_unmeasured_usd, 8_230_497)
+        self.assertEqual(agg.total_depth_usd, 1_090_401)  # every measured exit is still counted here
+
+    def test_headline_says_how_many_of_how_many(self):
+        text = metrics.headline(metrics.aggregate(self.reports()), 0.05)
+        self.assertIn("1 of 2 tokens", text)
+        self.assertIn("B", text)
+        self.assertIn("not measurable", text)
+
+    def test_headline_never_quotes_the_reported_substitute(self):
+        text = metrics.headline(metrics.aggregate(self.reports()), 0.05)
+        self.assertNotIn("8,230,497", text)
+        self.assertNotIn("2,230,497", text)
+
+    def test_a_fully_measured_desk_keeps_the_plain_sentence(self):
+        reports = [metrics.enrich(make_report(symbol, depth=d, reported=r, cash=c))
+                   for symbol, d, r, c in (("A", 1_000_000, 6_000_000, 6_000_000),
+                                           ("B", 90_401, 1_890_000, 1_890_000))]
+        text = metrics.headline(metrics.aggregate(reports), 0.05)
+        self.assertTrue(text.startswith("2 of Solana's most-traded long-tail tokens hold"))
+        self.assertNotIn("not measurable", text)
+
+    def test_depth_yield_is_unknown_without_measured_cash(self):
+        report = metrics.enrich(make_report(cash=None))
+        self.assertIsNone(report.depth_yield)
+        self.assertIsNone(report.fragility)
+        self.assertIsNotNone(report.depth_share_of_reported)  # labelled as the reported ratio
+
+    def test_median_yield_ignores_tokens_with_no_cash(self):
+        agg = metrics.aggregate(self.reports())
+        self.assertAlmostEqual(agg.median_depth_yield, 1_000_000 / 6_000_000)
+
+
 class RealDemoTests(unittest.TestCase):
     """Numbers from the recorded desk, so a regression in the maths shows up."""
 

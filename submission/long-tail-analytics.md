@@ -38,7 +38,7 @@ the request that produced it.
 ## 3. The 90-second judge path
 
 ```
-1) cd projects/hackathon-proto-d && ./run.sh
+1) ./run.sh            # from the repository root, no install step
    → 5 tokens, 8 seconds of reading. Headline: $1,392,926 of selling capacity.
 2) Open demo_output/report.md → "The desk" table. Note Buffett: $2,060 depth,
    $20.12M volume, churn 9,770×.
@@ -87,7 +87,7 @@ turns the ladder into a specific wallet's exit; `getTokenLargestAccounts` and
 | 1:05–1:25 | `make serve` + the mint box | "Same numbers as cards; paste any mint and it measures that token instead." |
 | 1:25–1:45 | `scan --live --wallet` | "Point it at a wallet and it answers the real question: what does *my* exit cost?" |
 | 1:45–2:05 | Provenance table | "Every figure carries the request that produced it — including the ones Coingecko refused." |
-| 2:05–2:20 | `make test` | "187 tests, no network, five seconds." |
+| 2:05–2:20 | `make test` | "209 tests, no network, five seconds." |
 | 2:20–2:30 | Card | "Soundings: measure the exit before you take it." |
 
 ## 7. Form fields (draft)

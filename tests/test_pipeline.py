@@ -189,6 +189,40 @@ class DegradationTests(unittest.TestCase):
             self.assertIn("n/a", row)
             self.assertIn("no indexer pool matched", text)
 
+    def test_reported_tvl_never_enters_the_cash_headline(self):
+        """S-P1-10: the review's own command, asserted on the headline.
+
+        With STONK's pool snapshot removed, $2.23M of *reported* TVL must not be
+        added to a sentence that says "cash-quoted": the headline covers 4 of 5
+        tokens and names the fifth.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            fixtures = fixtures_copy(Path(tmp))
+            drop_fixture(fixtures, "gt.token_pools.stonk")
+            result = build_report(Settings(mode="offline", fixture_dir=fixtures))
+            agg = result.report.aggregate
+            available = sum(t.cash_liquidity_usd for t in result.report.tokens
+                            if t.cash_liquidity_usd is not None)
+
+            self.assertEqual(agg.tokens_total, 5)
+            self.assertEqual(agg.cash_measured_count, 4)
+            self.assertEqual(agg.unmeasured_cash_symbols, ["STONK"])
+            self.assertAlmostEqual(agg.total_basis_liquidity_usd, available)
+            self.assertLess(agg.total_basis_liquidity_usd, agg.total_basis_including_unmeasured_usd)
+
+            headline = result.report.headline
+            self.assertIn("4 of 5 tokens", headline)
+            self.assertIn("STONK", headline)
+            self.assertNotIn(f"${agg.total_basis_including_unmeasured_usd:,.0f}", headline)
+
+            stonk = next(t for t in result.report.tokens if t.token.symbol == "STONK")
+            self.assertIsNotNone(stonk.depth)  # its exit is still measured...
+            self.assertIsNone(stonk.depth_yield)  # ...but its yield has no honest denominator
+
+            text = render_markdown(result)
+            self.assertIn("had no measurable cash-quoted TVL", text)
+            self.assertNotIn("8,409,326", text)
+
     def test_a_missing_token_pools_response_falls_back_to_the_universe(self):
         with tempfile.TemporaryDirectory() as tmp:
             fixtures = fixtures_copy(Path(tmp))

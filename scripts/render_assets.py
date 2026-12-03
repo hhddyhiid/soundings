@@ -36,14 +36,15 @@ def font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
 
-def terminal(text: str, name: str, title: str, size: int = 15) -> Path:
+def terminal(text: str, name: str, title: str, size: int = 15, note: str = "") -> Path:
     mono = font(MONO, size)
     char_w = mono.getlength("M")
     line_h = int(size * 1.45)
     lines = text.rstrip("\n").split("\n")
     pad_x, pad_y, bar = 26, 54, 40
+    note_h = 30 if note else 0
     width = int(max(max(len(line) for line in lines) * char_w + pad_x * 2, 760))
-    height = bar + pad_y + line_h * len(lines) + 18
+    height = bar + pad_y + line_h * len(lines) + 18 + note_h
 
     image = Image.new("RGB", (width, height), BG)
     draw = ImageDraw.Draw(image)
@@ -63,6 +64,8 @@ def terminal(text: str, name: str, title: str, size: int = 15) -> Path:
             colour = MUTED
         draw.text((pad_x, y), line, font=mono, fill=colour)
         y += line_h
+    if note:
+        draw.text((pad_x, y + 12), note, font=font(MONO, 12), fill=(109, 127, 156))
     ASSETS.mkdir(parents=True, exist_ok=True)
     path = ASSETS / name
     image.save(path)
@@ -155,7 +158,8 @@ def main() -> int:
         [sys.executable, "-m", "soundings", "demo", "--out", str(ROOT / "demo_output")],
         cwd=ROOT, capture_output=True, text=True, check=True,
     )
-    desk = terminal(demo.stdout, "desk.png", "python -m soundings demo")
+    desk = terminal(demo.stdout, "desk.png", "python -m soundings demo",
+                    note="this image is the CLI's own stdout, drawn as text with PIL -- not a screen capture")
 
     import json
     payload = json.loads((ROOT / "demo_output" / "report.json").read_text(encoding="utf-8"))

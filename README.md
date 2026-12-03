@@ -1,5 +1,7 @@
 # Soundings — how deep is Solana's long tail, really?
 
+[![CI](https://github.com/hhddyhiid/soundings/actions/workflows/ci.yml/badge.svg)](https://github.com/hhddyhiid/soundings/actions/workflows/ci.yml)
+
 **For:** anyone about to size a position in a Solana token — traders, treasuries, and the people who publish numbers about them.
 **What:** it asks a live Solana router what selling $1k … $3M would actually do, and reports the largest sale that stays inside a 5% price drop — then sets that number against the liquidity an indexer claims the token holds.
 **Why it exists:** "TVL" is not exit liquidity. It counts both sides of a pool, it can be carried by a pool quoted in a look-alike token, and it says nothing about what a router can execute. On the desk below, the busiest tokens absorb **$2k–$4k** before the price breaks, against **$20M+ of daily volume**.
@@ -7,17 +9,16 @@
 > Hackathon entry: **Long Tail: Analytics, Data & Media with Coingecko Data** (Coingecko × Superteam, submissions close 15 Dec 2026).
 > Submission copy, the 90-second judge path and the counter-audit are in [`submission/long-tail-analytics.md`](submission/long-tail-analytics.md).
 
-![Soundings demo](docs/assets/desk.png)
+![The Soundings demo — the CLI's own output, drawn by scripts/render_assets.py](docs/assets/desk.png)
 
 ---
 
 ## 1. See it in 30 seconds
 
-No account, no API key, no dependencies — Python 3.10+ standard library only (Pillow is needed only to regenerate the screenshots).
+No account, no API key, no dependencies — Python 3.10+ standard library only (Pillow is needed only to regenerate the images). Every command on this page is typed at the **repository root** (the directory holding `run.sh`); `run.sh` resolves its own location, so it works from anywhere.
 
 ```bash
-cd projects/hackathon-proto-d
-./run.sh                  # or: make demo
+./run.sh                  # run from the repository root; same as: make demo
 ```
 
 That replays 68 recorded responses (Coingecko, GeckoTerminal, Jupiter and Solana RPC) and writes `demo_output/report.md`, `report.json` and `card.svg`. The output is deterministic: the same bytes every run, because the evidence is fixed.
@@ -71,7 +72,7 @@ Three findings the report makes, each one checkable line by line:
 2. **TVL can be carried by a look-alike.** 98% of STONK's $122.65M reported TVL sits in one pool whose base token is a *different mint* using the same ticker (quoted against real STONK). Its cash-quoted liquidity is $1.89M; its measured exit depth is $90,401.
 3. **The long tail is mostly under $10k deep.** Three of the five busiest tokens absorb less than $10,000 before a 5% drop — a rounding error next to the volumes beside them.
 
-![One token's measured ladder](docs/assets/ladder.png)
+![One token's measured ladder, drawn from the report JSON](docs/assets/ladder.png)
 
 ---
 
@@ -135,17 +136,19 @@ No transaction is signed and nothing is written on-chain; all calls are read-onl
 ```bash
 python3 -m soundings demo            # offline, deterministic
 python3 -m soundings scan --live     # live network, current state
-python3 -m soundings scan --mint <address>   # any token, not just the desk
+python3 -m soundings scan --live --mint <address>   # any token, not just the desk
 python3 -m soundings serve           # dashboard for the last report (+ mint box)
 python3 -m soundings verify --live   # what each source answers right now
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v              # what CI runs, and what you can run
 ```
 
 ```
 $ python3 -m unittest discover -s tests
-Ran 187 tests in 5.5s
+Ran 209 tests in 5.7s
 OK
 ```
+
+CI (`.github/workflows/ci.yml`) runs the same suite with `python3 -m unittest discover -s tests -t .`, then runs `./run.sh demo` twice and fails unless the two `report.md` files are byte-identical — and fails if the committed `demo_output/` is not exactly what the demo produces.
 
 ```
 $ python3 -m soundings demo
@@ -187,11 +190,13 @@ soundings/            the package (stdlib only)
   web.py              dashboard (http.server) + mint box
   cli.py              demo · scan · serve · verify
 fixtures/recorded/    68 verbatim responses (63×200, 1×401, 1×404, 3×429)
-tests/                187 tests, no network
+tests/                209 tests, no network
+.github/workflows/    CI: the suite + two runs of the demo must agree
 scripts/              record_fixtures.py · render_assets.py
 demo_output/          report.md · report.json · card.svg from the committed run
 live_output/          a real network run (2026-12-03 05:42 UTC), kept as evidence
-docs/assets/          screenshots rendered from the actual run (CLI output + report JSON)
+docs/assets/          images drawn from the real run: the CLI's own stdout and the report
+                      JSON (each image says on its face that it is drawn, not captured)
 ```
 
 ---
@@ -201,10 +206,10 @@ docs/assets/          screenshots rendered from the actual run (CLI output + rep
 - **A quote is not a fill.** Impact is measured at one instant against live pool state; price can move before a transaction lands and MEV can take more. Soundings measures the market's answer, not a promise.
 - **One route per size.** Jupiter optimises each rung independently. A seller splitting differently would usually do better, so measured depth is, if anything, conservative.
 - **Cash-quoted is a definition.** Excluding pools quoted in other tokens is what makes STONK's number honest, but a holder who wants SPYx exposure could exit there too. The basis is stated, not hidden.
-- **Indexer coverage is partial.** GeckoTerminal returned 20 pools per token page and the code reads page 1; a token with more pools than that would have its TVL understated (the measured depth does not depend on it).
+- **Indexer coverage is partial.** GeckoTerminal returned 20 pools per token page and the code reads page 1; a token with more pools than that would have its TVL understated (the measured depth does not depend on it) — a depth yield that reads above 100% is the visible sign of that, not an exit larger than the pool.
 - **Public endpoints throttle.** The fixture set includes the real `429`s. A live run can stop a ladder early; the report says where it stopped instead of extrapolating.
 - **A missing source degrades, it does not crash.** If one token's pool snapshot cannot be read, its cash-quoted TVL shows as `n/a` with the failed request cited, and the rest of the report renders; if `/price/v3` has no row, the price falls back to the indexer snapshot, then Jupiter's token search, then the pools.
-- **Offline fixtures only cover the desk.** `--mint` and the dashboard box are live features: in offline mode an address with no recording comes back as `n/a` rather than a guess.
+- **Offline fixtures only cover the desk.** `--mint` and the dashboard box are live features. In offline mode, an address with no recording is refused by the CLI (`exit 2`) with a message saying so and pointing at `scan --live --mint <address>`, rather than printing an empty report that could be read as a measured zero; the dashboard box, which cannot exit, shows the `n/a` version of the same answer.
 - **Offline wallets need `--synthetic`.** The recorded balance is one demo wallet's, so the CLI will not present it as anyone else's income.
 - **5% is a policy choice.** The whole ladder is published so a reader can apply another threshold; `depth_at()` accepts any target.
 - **New tokens have no market cap.** Most of the desk reports `market_cap_usd = 0`, which is why the ratios are computed against TVL, not market cap.
@@ -217,7 +222,7 @@ docs/assets/          screenshots rendered from the actual run (CLI output + rep
 
 ## 11. Testing notes
 
-The suite is 187 tests, ~5 s, no network:
+The suite is 209 tests, ~6 s, no network:
 
 | File | Covers |
 |---|---|
@@ -229,10 +234,22 @@ The suite is 187 tests, ~5 s, no network:
 | `test_http.py` | Status codes written as words (`-1` → network error, `-2` → not recorded) |
 | `test_report.py` | Every `[En]` resolves; SVG is valid XML and escapes markup; `n/a` stays `n/a` |
 | `test_web.py` | Dashboard, mint box, security headers, HEAD, 400/501/502 paths |
-| `test_cli.py` | `demo`, `scan`, `serve`, `verify`, `--mint`, wallet validation, `run.sh` argument passing |
+| `test_cli.py` | `demo`, `scan`, `serve`, `verify`, `--mint`, wallet validation, offline mint refusal, `run.sh` argument passing |
+| `test_repo.py` | README commands exist in the repo, `LICENSE` is plain MIT, CI runs the suite and the determinism check |
 
-Three tests exist because they caught real bugs during the build: the log-log interpolation originally passed size where impact belonged (depths came out 10⁻⁶ instead of $4,400), the header bar overflowed once the desk contained a $122M reported pool, and a token whose GeckoTerminal pool request failed used to take the whole report down with `KeyError: cash.stonk` — now `test_missing_token_pools_renders_n_a_instead_of_crashing` runs that exact scenario.
+Three tests exist because they caught real bugs during the build: the log-log interpolation originally passed size where impact belonged (depths came out 10⁻⁶ instead of $4,400), the header bar overflowed once the desk contained a $122M reported pool, and a token whose GeckoTerminal pool request failed used to take the whole report down with `KeyError: cash.stonk` — now `test_missing_token_pools_renders_n_a_instead_of_crashing` runs that exact scenario. A fourth came out of the round-3 review: with that same fixture removed, the headline used to add STONK's *reported* $2.23M into a sentence that says "cash-quoted" (`test_reported_tvl_never_enters_the_cash_headline` now pins the honest version).
 
 ## 12. License
 
 MIT — see `LICENSE`. Data belongs to its providers: Coingecko API (attribution as above), GeckoTerminal, Jupiter, and Solana's public RPC.
+
+## 13. What changed in v3 (after the round-3 review)
+
+| Review item | What changed | How to see it |
+|---|---|---|
+| **S-P1-10** — when one token's cash-quoted TVL could not be measured, the headline added its *reported* TVL to a sentence about "cash-quoted" liquidity | `metrics.aggregate()` sums only tokens whose cash-quoted TVL was measured; the headline says `4 of 5 tokens …` and names the rest; a token with no measured cash gets `depth_yield = n/a` instead of depth ÷ reported TVL | remove `gt.token_pools.stonk` from a copy of `fixtures/recorded/` and rerun — the headline reads *"4 of 5 tokens have a measured cash-quoted TVL — $6,177,001 in all…"*; `test_reported_tvl_never_enters_the_cash_headline` pins it |
+| **S-P1-11** — the README's quickstart `cd`-ed into a sub-directory that does not exist at the repository root | every command is written for the repository root (`./run.sh`); `test_repo.py` fails if a `cd` line points somewhere that is not here | `./run.sh` from the root of this repository |
+| **S-P1-12** — offline `scan --mint` with no recording printed an empty report and exited 0 | refuses with `exit 2`, names the mint and the `scan --live --mint <addr>` command, writes no report file | `python3 -m soundings scan --mint <any non-desk mint>` |
+| **S-P2-13** — no CI | `.github/workflows/ci.yml` runs the suite, runs `./run.sh demo` twice and compares the md5 of `report.md`, and fails if the committed `demo_output/` is not what the demo produces | the badge at the top of this README |
+| `LICENSE` read as "other" by GitHub | `LICENSE` is the unmodified MIT text; the data-attribution sentence moved to §12 | GitHub's licence label |
+| **S-P2-14** — `docs/assets/desk.png` was a PIL drawing of a terminal | still drawn — the build environment has no display server — but the image now says on its face that it is the CLI's own stdout, not a screen capture | `docs/assets/desk.png` |

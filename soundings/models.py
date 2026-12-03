@@ -179,24 +179,38 @@ class TokenReport:
 
 @dataclass
 class Aggregate:
-    count: int
+    count: int  # tokens whose exit depth was measured
     total_reported_liquidity_usd: float
-    total_basis_liquidity_usd: float
+    total_basis_liquidity_usd: float  # measured cash-quoted TVL only, never estimated
     total_off_quote_usd: float
-    total_depth_usd: float
+    total_depth_usd: float  # exit depth of every measured token
     median_depth_usd: float
     median_depth_yield: float
     median_churn: float
     shallow_count: int  # tokens whose 5% depth is under $10,000
-    volume_weighted_depth_yield: float
+    volume_weighted_depth_yield: float  # depth ÷ cash basis, over the measured tokens only
+    #: How the headline keeps itself honest (S-P1-10): the denominator, how many
+    #: of those tokens had a measured cash-quoted TVL, and what was left out.
+    tokens_total: int = 0
+    cash_measured_count: int = 0
+    #: cash where measured, reported TVL otherwise — for orientation only; no
+    #: headline figure is ever built from it.
+    total_basis_including_unmeasured_usd: float = 0.0
+    total_depth_on_cash_basis_usd: float = 0.0
+    unmeasured_cash_symbols: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "count": self.count,
+            "tokens_total": self.tokens_total,
+            "cash_measured_count": self.cash_measured_count,
+            "unmeasured_cash_symbols": list(self.unmeasured_cash_symbols),
             "total_reported_liquidity_usd": round(self.total_reported_liquidity_usd, 2),
             "total_basis_liquidity_usd": round(self.total_basis_liquidity_usd, 2),
+            "total_basis_including_unmeasured_usd": round(self.total_basis_including_unmeasured_usd, 2),
             "total_off_quote_usd": round(self.total_off_quote_usd, 2),
             "total_depth_usd": round(self.total_depth_usd, 2),
+            "total_depth_on_cash_basis_usd": round(self.total_depth_on_cash_basis_usd, 2),
             "median_depth_usd": round(self.median_depth_usd, 2),
             "median_depth_yield": round(self.median_depth_yield, 6),
             "median_churn": round(self.median_churn, 3),
