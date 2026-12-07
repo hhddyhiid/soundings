@@ -623,7 +623,7 @@ def _measure_token(token: TokenRef, universe: _Universe, prices: dict[str, dict[
         #: sum at all — not "$0".  The token's TVL is unknown, and printing a
         #: zero-initialised total (and the sentence "the indexer lists this
         #: token's pools at $0 reserve") was a false statement about the data.
-        reported = sum(known_reserves) if known_reserves else None
+        reported = math.fsum(known_reserves) if known_reserves else None
         #: Both directions count: a pool whose **base** side is SOL/USDC/USDT and
         #: whose quote side is this token is just as much an exit into cash as
         #: the reverse (METHOD §4 says so).  Only the quote-side test used to
@@ -644,7 +644,7 @@ def _measure_token(token: TokenRef, universe: _Universe, prices: dict[str, dict[
         #: look-alike pools), because `off_quote` stayed `None` with it.
         missing_cash_reserves = len(cash_pools) - len(known_cash_reserves)
         if known_cash_reserves:
-            cash = sum(known_cash_reserves)
+            cash = math.fsum(known_cash_reserves)
             if cash == 0.0 and missing_cash_reserves:
                 #: v6.8 (S1): a cash-quoted pool with no readable reserve keeps
                 #: the total unknown.  Summing the ones that answered to $0 and
@@ -678,7 +678,7 @@ def _measure_token(token: TokenRef, universe: _Universe, prices: dict[str, dict[
         volumes = [p.volume_24h_usd for p in rows]
         known_volumes = [value for value in volumes if value is not None]
         missing_volumes = len(volumes) - len(known_volumes)
-        volume = sum(known_volumes) if known_volumes else None
+        volume = math.fsum(known_volumes) if known_volumes else None
         mcap = next((p.market_cap_usd for p in rows if p.market_cap_usd), None)
         top_pool_share = ((max((p.reserve_usd or 0.0) for p in rows) / reported)
                           if reported is not None and reported > 0 and rows else None)

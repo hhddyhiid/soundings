@@ -286,14 +286,14 @@ def aggregate(reports: list[TokenReport], shallow_threshold: float = 10_000.0) -
     #: v6.1 (G2): an empty sample is **unknown**, not a measured zero.  Every
     #: total below used to be ``sum([]) == 0``, which put "$0 reported liquidity"
     #: (and a 0.0 median) on a run that had read nothing at all.
-    total_reported = sum(reported) if reported else None
-    total_basis = sum(basis) if basis else None
-    total_depth = sum(depths) if depths else None
+    total_reported = math.fsum(reported) if reported else None
+    total_basis = math.fsum(basis) if basis else None
+    total_depth = math.fsum(depths) if depths else None
     #: Exit capacity and cash basis of the *same* tokens — the only pair a ratio
     #: may be computed from.  Both are ``None`` when that intersection is empty:
     #: ``sum([])`` is a zero the run never measured (v6.3, V5).
-    depth_on_basis = (sum(r.depth.depth_usd for r in both if r.depth) if both else None)
-    basis_with_depth = (sum(r.cash_liquidity_usd for r in both
+    depth_on_basis = (math.fsum(r.depth.depth_usd for r in both if r.depth) if both else None)
+    basis_with_depth = (math.fsum(r.cash_liquidity_usd for r in both
                             if r.cash_liquidity_usd is not None) if both else None)
     basis_floor = [r.token.symbol for r in both if r.liquidity_partial]
     #: v6.7 (W4): the two floors a token can carry, tracked apart.  A complete
@@ -352,13 +352,13 @@ def aggregate(reports: list[TokenReport], shallow_threshold: float = 10_000.0) -
     if not reports or any(r.reported_liquidity_usd is None for r in reports):
         total_basis_including = None
     else:
-        total_basis_including = (total_basis or 0.0) + sum(
+        total_basis_including = (total_basis or 0.0) + math.fsum(
             value for value in unmeasured_part if value is not None)
     return Aggregate(
         count=len(measured),
         total_reported_liquidity_usd=total_reported,
         total_basis_liquidity_usd=total_basis,
-        total_off_quote_usd=sum(off_quote) if off_quote else None,
+        total_off_quote_usd=math.fsum(off_quote) if off_quote else None,
         total_depth_usd=total_depth,
         median_depth_usd=median(depths) if depths else None,
         median_depth_yield=median(yields) if yields else None,
