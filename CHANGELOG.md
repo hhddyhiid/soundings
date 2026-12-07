@@ -81,6 +81,31 @@ degradation are the same code.
 - Appendix K's diff line now says the demo's headline and desk numbers are
   unchanged and names the U4/U5/U6/U11 wording rewrites.
 
+### Y0 — the run that was published (2026-12-07)
+
+- `live_output/` is now a real network run of 2026-12-07T01:42:04Z: 5 of 5
+  tokens with a readable cash-quoted TVL ($6,366,111), 2 of 5 with an exit
+  depth ($931,412, 14.6%, direction unknown); STONK's pool page 2 and ANT's
+  page 3 answered `429`, so their TVL and volume are floors (§) beside the
+  depth the router sized (STONK $75,654, ANT $855,758, both interpolations).
+- `docs/assets/live-desk.png`, `live-cards.png` and `live-scan.png` were
+  re-captured in a browser on the deployed 0.6.10 build; the mint box measured
+  STONK live at `$78,165` for a ≤5% impact.
+- `docs/assets/soundings-demo.mp4` re-recorded (2:15, 1080p) from that run and
+  those captures; the throttled-run slide now quotes the floor (§) instead of
+  calling the token's TVL `n/a`.
+- The six money totals use `math.fsum`. Python 3.12 changed how `sum()`
+  accumulates floats, so the same demo printed `…6387` on 3.12 and
+  `…638699998` on 3.10/3.11 and CI's "the committed output is the demo's own
+  output" step failed on the older interpreters. `fsum` is correctly rounded:
+  the 3.12 bytes do not move, and 3.11 now reproduces them exactly.
+- The v6.8 ladder-title test imports `scripts/render_assets.py`, which draws
+  with Pillow; on a bare interpreter that import raised `ModuleNotFoundError`.
+  The test skips with that reason when Pillow is absent (590 tests, OK,
+  1 skipped) and CI installs Pillow so it runs there.
+- CI runs the suite on 3.10 and 3.12, byte-compiles the package, and exercises
+  `--target 2` / `--position 5000` on the demo.
+
 ## 0.6.9 — 2026-12-07 (the v6.9 fix list: one numerator per denominator, one count per gap, and the words the reviews read)
 
 The review is `1-soundings-v69-fixlist.md` (v6.8 → v6.9); every item below is one
