@@ -1,4 +1,7 @@
 # Soundings runs on the Python 3.10+ standard library.
-# The test suite needs nothing else. scripts/render_assets.py uses Pillow,
-# which is only required to regenerate the screenshots.
-# Pillow>=10  # optional, for `make assets`
+# The suite needs nothing else except one test that imports
+# scripts/render_assets.py to check the ladder image's title; that module draws
+# with Pillow, so the test skips cleanly when Pillow is absent and CI installs
+# it (see .github/workflows/ci.yml). Pillow is also required to regenerate the
+# screenshots or rebuild the demo video.
+# Pillow>=10  # optional, for `make assets` and one image-title test

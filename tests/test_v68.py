@@ -28,6 +28,13 @@ from soundings.metrics import aggregate, enrich, headline
 from soundings.models import Depth, MarketReport, QuotePoint, TokenRef, TokenReport
 from soundings.pipeline import RunResult, _collect_warnings, build_report
 from soundings.provenance import Ledger
+
+try:  # one test imports scripts/render_assets.py, which draws with Pillow
+    import PIL  # noqa: F401
+    HAS_PIL = True
+except ImportError:  # the suite stays standard-library only without it
+    HAS_PIL = False
+
 from soundings.report import card_cash_basis_text, render_card_svg, render_json, render_markdown
 from soundings.web import render_dashboard
 
@@ -462,6 +469,8 @@ class LadderTitleTests(unittest.TestCase):
         return ladder_title({"symbol": "Buffett", "depth": {"kind": kind, "depth_usd": depth}})
 
     def test_the_ladder_image_title_carries_the_depth_kind(self):
+        if not HAS_PIL:
+            self.skipTest("Pillow is not installed: scripts/render_assets.py cannot be imported")
         self.assertEqual(self._title("interpolated"),
                          "Buffett — estimated $2,060 at a price impact of ≤5%")
         self.assertEqual(self._title("estimate", 4_400.0),
