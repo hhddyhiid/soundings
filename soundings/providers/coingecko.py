@@ -2,10 +2,15 @@
 
 Endpoints used
 --------------
-GET /onchain/networks/solana/new_pools          newest Solana pools
-GET /onchain/networks/solana/pools              top Solana pools by 24h volume
-GET /onchain/networks/solana/tokens/{address}   one token snapshot
-GET /coins/markets                              price / market cap / volume
+GET /onchain/networks/solana/new_pools              newest Solana pools
+GET /onchain/networks/solana/pools                  top Solana pools by 24h volume
+GET /onchain/networks/solana/tokens/{address}/pools one token's pool list, paged
+GET /coins/markets                                  price / market cap / volume
+
+v5 ⑧: the per-token snapshot endpoint this module used to expose
+(``/tokens/{address}``) was never called by the pipeline while the README
+advertised it.  It is gone; every endpoint listed here is one the product
+actually reads.
 
 Without a key the onchain endpoints answer 401 ("Requests without API key are
 not allowed") and the keyless tier throttles at 429 within a few calls.  Both
@@ -33,7 +38,8 @@ class CoinGecko:
     def __init__(self, settings: Settings, transport: Transport | None = None,
                  fixtures: Fixtures | None = None) -> None:
         self.settings = settings
-        self.transport = transport or Transport(settings.timeout, settings.retries)
+        self.transport = transport or Transport(settings.timeout, settings.retries,
+                                                     min_interval=settings.pause_for("coingecko"))
         self.fixtures = fixtures if fixtures is not None else Fixtures(settings.fixture_dir)
 
     # -- plumbing ---------------------------------------------------------
@@ -51,7 +57,16 @@ class CoinGecko:
                                                self._headers())
         data = None
         if response.status == 200:
-            data = parser(response.payload)
+            try:
+                data = parser(response.payload)
+            except (ValueError, KeyError, TypeError) as exc:
+                #: v6 (N13): an HTTP 200 whose body is not the JSON we expect
+                #: (an HTML error page from a proxy, a changed schema) used to
+                #: raise ValueError through the CLI as a traceback.  It is a
+                #: failed read, so it is recorded as one.
+                response.error = f"unreadable payload: {exc}"
+                response.status = 0
+                response.payload = None
         return Fetched.from_response(response, data)
 
     # -- endpoints --------------------------------------------------------
@@ -64,9 +79,19 @@ class CoinGecko:
         path = f"/onchain/networks/solana/pools?page={page}&sort=h24_volume_usd_desc"
         return self._fetch(key, path, _parse_pool_list)
 
-    def token_snapshot(self, slug: str, mint: str) -> Fetched:
-        return self._fetch(f"cg.token.{slug}", f"/onchain/networks/solana/tokens/{mint}",
-                           _parse_token_item)
+    def token_pools(self, slug: str, mint: str, page: int = 1) -> Fetched:
+        """One page of the pools Coingecko lists for a token.
+
+        This is the sponsor's own footprint endpoint, the counterpart of
+        GeckoTerminal's ``/tokens/{mint}/pools``.  The pipeline asks for it
+        first whether or not a key is set (the endpoint sometimes answers
+        without one), pages through it, and records the refusal when there is
+        none; GeckoTerminal is the fallback, not the default.
+        """
+        suffix = "" if page == 1 else f".p{page}"
+        return self._fetch(f"cg.token_pools.{slug}{suffix}",
+                           f"/onchain/networks/solana/tokens/{mint}/pools?page={page}",
+                           _parse_pool_list)
 
     def markets(self, ids: str) -> Fetched:
         return self._fetch("cg.markets", f"/coins/markets?vs_currency=usd&ids={ids}",
@@ -77,22 +102,6 @@ def _parse_pool_list(payload: Any) -> list[PoolSnapshot]:
     if not isinstance(payload, dict) or "data" not in payload:
         raise ValueError("coingecko pool payload has no data[]")
     return [parse_pool(item, SOURCE) for item in payload["data"]]
-
-
-def _parse_token_item(payload: Any) -> dict[str, Any]:
-    if not isinstance(payload, dict) or "data" not in payload:
-        raise ValueError("coingecko token payload has no data")
-    attrs = payload["data"].get("attributes", {})
-    return {
-        "address": attrs.get("address"),
-        "name": attrs.get("name"),
-        "symbol": attrs.get("symbol"),
-        "price_usd": as_float(attrs.get("price_usd")),
-        "market_cap_usd": as_float(attrs.get("market_cap_usd")),
-        "fdv_usd": as_float(attrs.get("fdv_usd")),
-        "total_reserve_in_usd": as_float(attrs.get("total_reserve_in_usd")),
-        "volume_usd_24h": as_float((attrs.get("volume_usd") or {}).get("h24")),
-    }
 
 
 def _parse_markets(payload: Any) -> dict[str, dict[str, Any]]:

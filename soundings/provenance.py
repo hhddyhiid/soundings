@@ -25,13 +25,21 @@ class Evidence:
     unit: str
     source: str
     endpoint: str
-    status: int
+    #: ``None`` for a derived row — a figure this run computed, which no request
+    #: answered.  v6.10 (N2): the JSON says ``"derived"`` for it; printing an
+    #: integer there credited a call that never happened.
+    status: int | None
     fetched_at: str
     note: str = ""
 
     @property
+    def derived(self) -> bool:
+        """True when the figure was computed from other rows, not read."""
+        return self.status is None
+
+    @property
     def ok(self) -> bool:
-        return self.status == 200 and self.value is not None
+        return self.value is not None and (self.status is None or self.status == 200)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -41,7 +49,7 @@ class Evidence:
             "unit": self.unit,
             "source": self.source,
             "endpoint": self.endpoint,
-            "status": self.status,
+            "status": "derived" if self.status is None else self.status,
             "fetched_at": self.fetched_at,
             "note": self.note,
         }
@@ -51,6 +59,18 @@ class DuplicateEvidence(KeyError):
     pass
 
 
+#: v6.9 (U6): evidence rows a run **computes** rather than reads.  The depth at a
+#: target is interpolated between two quotes that were returned; no request ever
+#: answered `$4,400`, so its status is `derived`, not `200 ok` — a successful
+#: measurement of a size nobody quoted.
+DERIVED_PREFIXES: tuple[str, ...] = ("depth.",)
+
+
+def is_derived(key: str) -> bool:
+    """Whether this evidence row is computed from other rows, not read."""
+    return str(key).startswith(DERIVED_PREFIXES)
+
+
 @dataclass
 class Ledger:
     """Insertion-ordered evidence store with stable citation references."""
@@ -58,7 +78,7 @@ class Ledger:
     entries: dict[str, Evidence] = field(default_factory=dict)
 
     def add(self, *, key: str, label: str, value: float | str | None, unit: str,
-            source: str, endpoint: str, status: int = 200, fetched_at: str,
+            source: str, endpoint: str, status: int | None = 200, fetched_at: str,
             note: str = "", replace: bool = False) -> Evidence:
         if key in self.entries and not replace:
             existing = self.entries[key]
@@ -96,7 +116,7 @@ class Ledger:
             raise KeyError(f"evidence {key!r} has no value")
         return float(value)
 
-    def status(self, key: str) -> int:
+    def status(self, key: str) -> int | None:
         return self.entries[key].status
 
     def labelled(self, key: str, fmt: str = "{value:,.0f}") -> str:
@@ -115,7 +135,9 @@ class Ledger:
         return out
 
     def failures(self) -> list[Evidence]:
-        return [e for e in self.entries.values() if e.status != 200 or e.value is None]
+        #: A derived row is not a failure: it has no request to fail.
+        return [e for e in self.entries.values()
+                if not e.derived and (e.status != 200 or e.value is None)]
 
     def source_summary(self) -> list[dict[str, Any]]:
         summary = []

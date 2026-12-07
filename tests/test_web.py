@@ -62,7 +62,11 @@ class RenderTests(unittest.TestCase):
         payload["tokens"][0]
         payload["tokens"][0] = dict(payload["tokens"][0], depth=None)
         html = render_dashboard(payload)
-        self.assertIn("Not measured", html)
+        #: v6.7 (W13): the page prints the same two-way summary the Markdown does,
+        #: not the old "Not measured (shown as n/a, not filled in)" over a token
+        #: whose TVL and volume were read.
+        self.assertIn("no exit-depth figure this run", html)
+        self.assertNotIn("Not measured (shown as n/a", html)
 
     def test_banner_is_escaped(self):
         html = render_dashboard(self.payload, banner='<img src=x onerror=alert(1)>')

@@ -68,12 +68,51 @@ class Response:
 
 
 class Transport:
-    """Small JSON GET client.  Retries only transient trouble, and only once."""
+    """Small JSON client.  Retries transient trouble once, and keeps its pace.
 
-    def __init__(self, timeout: float = 25.0, retries: int = 1, sleep=time.sleep) -> None:
+    ``min_interval`` is the polite floor between two requests to the same
+    source.  The public indexers allow roughly 30 requests a minute; a live run
+    that fired a dozen calls back-to-back was being throttled (429) for a
+    reason it could avoid.  Offline runs pass 0 and never sleep.
+    """
+
+    def __init__(self, timeout: float = 25.0, retries: int = 1, sleep=time.sleep,
+                 min_interval: float = 0.0, monotonic=time.monotonic) -> None:
         self.timeout = timeout
         self.retries = retries
         self._sleep = sleep
+        self.min_interval = max(0.0, min_interval)
+        self._monotonic = monotonic
+        self._last_call: float | None = None
+
+    @staticmethod
+    def _retry_wait(exc: urllib.error.HTTPError, attempt: int) -> float:
+        """Honour ``Retry-After`` when the server sends one; never sleep long.
+
+        GeckoTerminal answers 429 with a hint; ignoring it and retrying after
+        1.5 s is how a polite client becomes a nuisance.  The cap keeps a
+        single unhelpful header from stalling a whole run.
+        """
+        header = ""
+        try:
+            header = (exc.headers or {}).get("Retry-After", "")  # type: ignore[assignment]
+        except Exception:
+            header = ""
+        try:
+            return min(8.0, max(0.5, float(str(header).strip())))
+        except (TypeError, ValueError):
+            return 1.5 * attempt
+
+    def _pace(self) -> None:
+        if self.min_interval <= 0:
+            return
+        now = self._monotonic()
+        if self._last_call is not None:
+            wait = self._last_call + self.min_interval - now
+            if wait > 0:
+                self._sleep(wait)
+                now = self._monotonic()
+        self._last_call = now
 
     def get_json(self, url: str, source: str, headers: dict[str, str] | None = None,
                  note: str = "") -> Response:
@@ -95,6 +134,7 @@ class Transport:
         attempt = 0
         last_error = ""
         while True:
+            self._pace()
             req = urllib.request.Request(url, data=data, headers=request_headers)
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
@@ -114,7 +154,7 @@ class Transport:
                 transient = exc.code in (429, 500, 502, 503, 504)
                 if transient and attempt < self.retries:
                     attempt += 1
-                    self._sleep(1.5 * attempt)
+                    self._sleep(self._retry_wait(exc, attempt))
                     continue
                 return Response(None, exc.code, url, source, utc_now(), note,
                                 error=_short(body) or f"HTTP {exc.code}")

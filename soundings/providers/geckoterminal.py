@@ -25,7 +25,8 @@ class GeckoTerminal:
     def __init__(self, settings: Settings, transport: Transport | None = None,
                  fixtures: Fixtures | None = None) -> None:
         self.settings = settings
-        self.transport = transport or Transport(settings.timeout, settings.retries)
+        self.transport = transport or Transport(settings.timeout, settings.retries,
+                                                     min_interval=settings.pause_for("geckoterminal"))
         self.fixtures = fixtures if fixtures is not None else Fixtures(settings.fixture_dir)
         self._seen: dict[str, Fetched] = {}
 
@@ -63,8 +64,11 @@ class GeckoTerminal:
                            _parse_single_pool)
 
     def token_pools(self, slug: str, mint: str, page: int = 1) -> Fetched:
-        """Every pool GeckoTerminal lists for one token — the whole footprint,
-        not just the pools that happened to be on the front page."""
+        """One page of the pools GeckoTerminal lists for a token.
+
+        A page is 20 rows; the caller keeps asking until a short page ends the
+        list.  One page is not the whole footprint, and this docstring used to
+        say it was (v5 ④)."""
         suffix = "" if page == 1 else f".p{page}"
         return self._fetch(f"gt.token_pools.{slug}{suffix}",
                            f"/networks/solana/tokens/{mint}/pools?page={page}",

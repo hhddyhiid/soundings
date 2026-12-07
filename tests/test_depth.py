@@ -31,21 +31,32 @@ class DepthTests(unittest.TestCase):
         from soundings.amm import size_for_impact
 
         true = size_for_impact(0.05, reserve)
-        self.assertEqual(depth.method, "measured")
+        # v6.1 (G1): the crossing size was interpolated, never quoted, so the
+        # method names the interpolation rather than a measurement.
+        self.assertEqual(depth.method, "interpolated")
+        self.assertEqual(depth.kind, "interpolated")
         self.assertLess(abs(depth.depth_usd - true) / true, 0.05)
 
-    def test_below_smallest_quote_is_labelled(self):
+    def test_below_smallest_quote_is_labelled_an_estimate(self):
+        # v5 ⑦: this figure rests on a constant-product shape assumption, so it
+        # is an *estimate* — never presented as a bound or a measurement.
         quotes = [QuotePoint(1_000, 0.30, 700, ("x",)), QuotePoint(10_000, 0.80, 2_000, ("x",))]
         depth = depth_at(quotes, 0.05)
-        self.assertEqual(depth.method, "extrapolated-below")
+        self.assertEqual(depth.method, "estimated-below")
+        self.assertEqual(depth.kind, "estimate")
         self.assertLessEqual(depth.depth_usd, 1_000)
+        self.assertIn("estimate", depth.describe())
+        self.assertNotIn("bound", depth.describe())
 
     def test_above_largest_quote_is_a_bound(self):
         quotes = [QuotePoint(1_000, 0.001, 999, ("x",)), QuotePoint(10_000, 0.01, 9_900, ("x",))]
         depth = depth_at(quotes, 0.05)
         self.assertEqual(depth.method, "above-ladder")
+        self.assertEqual(depth.kind, "lower-bound")
         self.assertEqual(depth.depth_usd, 10_000)
         self.assertFalse(depth.bounded)
+        self.assertIn("lower bound", depth.describe())
+        self.assertIn("at least", depth.describe())
 
     def test_single_quote_is_a_bound(self):
         depth = depth_at([QuotePoint(1_000, 0.01, 990, ("x",))], 0.05)
@@ -73,7 +84,11 @@ class DepthTests(unittest.TestCase):
 
     def test_describe_mentions_the_method(self):
         depth = depth_at(cpmm_ladder(80_000), 0.05)
-        self.assertIn("bracketed", depth.describe())
+        # v6.1 (G1): the description names the interpolation, both bracketing
+        # quotes and the fact that the size itself was never quoted.
+        self.assertIn("interpolated between measured quotes", depth.describe())
+        self.assertIn("the size itself was not quoted", depth.describe())
+        self.assertIn("$", depth.describe())
 
 
 class ReferenceSizeTests(unittest.TestCase):

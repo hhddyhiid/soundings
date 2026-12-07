@@ -14,6 +14,7 @@ read-only calls on a public RPC endpoint.
 from __future__ import annotations
 
 import base64
+import json
 from typing import Any
 
 from ..config import Settings
@@ -29,7 +30,8 @@ class SolanaRpc:
     def __init__(self, settings: Settings, transport: Transport | None = None,
                  fixtures: Fixtures | None = None) -> None:
         self.settings = settings
-        self.transport = transport or Transport(settings.timeout, settings.retries)
+        self.transport = transport or Transport(settings.timeout, settings.retries,
+                                                     min_interval=settings.pause_for("solana-rpc"))
         self.fixtures = fixtures if fixtures is not None else Fixtures(settings.fixture_dir)
 
     def _call(self, key: str, method: str, params: list, parser) -> Fetched:
@@ -43,8 +45,28 @@ class SolanaRpc:
         data = None
         if response.status == 200 and isinstance(response.payload, dict):
             if "error" in response.payload:
+                #: v6.1 (G4): a JSON-RPC error delivered with HTTP 200 used to
+                #: keep ``status == 200`` and ``data is None``, so ``verify``
+                #: counted the failed chain read as ok and exit 0, and the
+                #: provenance table showed "200 ok" beside an empty value.
+                #: The transport succeeded; the read did not.
+                response.status = 0
+                response.error = json.dumps(response.payload["error"])[:200]
+                response.payload = None
                 return Fetched.from_response(response, None)
-            data = parser(response.payload.get("result"))
+            result = response.payload.get("result")
+            if result is None or result == {} or result == []:
+                #: v6.2 (H3): HTTP 200 with ``result: null`` (or an empty object
+                #: or list) is a chain read that came back with nothing.  It used
+                #: to stay ``status=200``, so ``verify`` counted it as a success.
+                response.status = 0
+                response.error = "empty result"
+                return Fetched.from_response(response, None)
+            try:
+                data = parser(result)
+            except (ValueError, KeyError, TypeError) as exc:
+                response.error = f"unreadable payload: {exc}"
+                response.status = 0
         return Fetched.from_response(response, data)
 
     def supply(self, slug: str, mint: str) -> Fetched:
@@ -60,18 +82,50 @@ class SolanaRpc:
                           _parse_owned)
 
 
+def _token_amount(value: Any) -> float | None:
+    """A token amount from ``amount``/``decimals``, falling back to ``uiAmount``.
+
+    v6.1 (G4): Solana returns ``uiAmount: null`` when the quantity is outside
+    what a JS float can hold, and gives ``amount`` (an integer string) plus
+    ``decimals`` at the same time.  ``float(uiAmount or 0.0)`` turned that into
+    a confident zero — a supply read as 0, which deleted every ratio that
+    divides by it.  ``None`` here means "the chain did not give a usable
+    quantity", never "zero".
+    """
+    if not isinstance(value, dict):
+        return None
+    raw = value.get("amount")
+    decimals = value.get("decimals")
+    if raw not in (None, "") and decimals is not None:
+        #: Without ``decimals`` the raw integer amount is in base units of an
+        #: unknown scale: dividing by 10**0 would understate it by orders of
+        #: magnitude, so the fallback to ``uiAmount`` is the honest route (v6.2,
+        #: H3).
+        try:
+            return float(raw) / (10 ** int(decimals))
+        except (TypeError, ValueError, OverflowError):
+            pass
+    ui = value.get("uiAmount")
+    if ui is not None and ui != "":
+        try:
+            return float(ui)
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
 def _parse_supply(result: Any) -> dict[str, Any] | None:
     if not result or "value" not in result:
         return None
     value = result["value"]
-    return {"amount": float(value.get("uiAmount") or 0.0),
-            "decimals": int(value.get("decimals") or 0)}
+    return {"amount": _token_amount(value),
+            "decimals": int((value or {}).get("decimals") or 0)}
 
 
 def _parse_largest(result: Any) -> list[dict[str, Any]] | None:
     if not result or "value" not in result:
         return None
-    return [{"address": row.get("address"), "amount": float(row.get("uiAmount") or 0.0)}
+    return [{"address": row.get("address"), "amount": _token_amount(row)}
             for row in result["value"]]
 
 
@@ -80,11 +134,18 @@ def _parse_owned(result: Any) -> dict[str, Any] | None:
         return None
     total = 0.0
     accounts = 0
+    known = True
     for row in result["value"]:
         info = (((row or {}).get("account") or {}).get("data") or {}).get("parsed", {}).get("info", {})
-        total += float((info.get("tokenAmount") or {}).get("uiAmount") or 0.0)
+        amount = _token_amount(info.get("tokenAmount"))
+        if amount is None:
+            #: One unreadable account makes the balance unknown: summing the
+            #: others would report a smaller holding as if it were the whole.
+            known = False
+        else:
+            total += amount
         accounts += 1
-    return {"amount": total, "accounts": accounts}
+    return {"amount": total if known else None, "accounts": accounts}
 
 
 def owner_from_token_account(data_b64: str) -> str:

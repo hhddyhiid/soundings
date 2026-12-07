@@ -9,13 +9,14 @@ from soundings.models import QuotePoint, TokenRef, TokenReport
 
 
 def make_report(symbol="TEST", depth=10_000, reported=1_000_000, cash=800_000,
-                volume=500_000, quotes=None):
+                volume=500_000, quotes=None, complete=True):
     token = TokenRef(symbol=symbol, mint="mint" + symbol, decimals=6,
                      quote_mint="So11111111111111111111111111111111111111112", venue="test")
     report = TokenReport(token=token, price_usd=1.0, reported_liquidity_usd=reported,
                          reported_liquidity_basis="test", volume_24h_usd=volume,
                          market_cap_usd=None, supply=None, cash_liquidity_usd=cash,
-                         quotes=quotes or [QuotePoint(1_000, 0.01, 990, ("x",))])
+                         quotes=quotes or [QuotePoint(1_000, 0.01, 990, ("x",))],
+                         pools_complete=complete)
     report.depth = type("D", (), {"depth_usd": depth, "bounded": True})()
     return report
 
@@ -28,8 +29,11 @@ class RatioTests(unittest.TestCase):
         self.assertIsNone(metrics.depth_yield(5_000, None))
         self.assertIsNone(metrics.depth_yield(None, 1_000))
 
-    def test_depth_yield_capped_at_one(self):
-        self.assertEqual(metrics.depth_yield(500_000, 100_000), 1.0)
+    def test_depth_yield_is_not_capped_at_one(self):
+        # v5 ⑤: README §10 says a ratio above 100% is the visible sign that the
+        # indexer's pool coverage is partial.  Capping it at 1.0 hid exactly the
+        # evidence the README pointed at.
+        self.assertEqual(metrics.depth_yield(500_000, 100_000), 5.0)
 
     def test_churn(self):
         self.assertAlmostEqual(metrics.churn(1_000_000, 10_000), 100.0)
@@ -115,7 +119,10 @@ class UnmeasuredCashTests(unittest.TestCase):
         text = metrics.headline(metrics.aggregate(self.reports()), 0.05)
         self.assertIn("1 of 2 tokens", text)
         self.assertIn("B", text)
-        self.assertIn("not measurable", text)
+        #: v6.6 (Z2): the clause names the quantity that failed to read — only
+        #: the cash-quoted TVL — instead of calling the token unmeasurable.
+        self.assertIn("The cash-quoted TVL of B could not be read this run", text)
+        self.assertIn("excluded from the cash total, not filled in", text)
 
     def test_headline_never_quotes_the_reported_substitute(self):
         text = metrics.headline(metrics.aggregate(self.reports()), 0.05)
@@ -127,7 +134,9 @@ class UnmeasuredCashTests(unittest.TestCase):
                    for symbol, d, r, c in (("A", 1_000_000, 6_000_000, 6_000_000),
                                            ("B", 90_401, 1_890_000, 1_890_000))]
         text = metrics.headline(metrics.aggregate(reports), 0.05)
-        self.assertTrue(text.startswith("2 of Solana's most-traded long-tail tokens hold"))
+        self.assertTrue(text.startswith("2 of 2 tokens have a readable cash-quoted TVL"))
+        self.assertIn("2 of 2 have an exit-depth figure", text)
+        self.assertIn("both were read", text)
         self.assertNotIn("not measurable", text)
 
     def test_depth_yield_is_unknown_without_measured_cash(self):

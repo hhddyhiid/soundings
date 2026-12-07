@@ -44,12 +44,29 @@ class Settings:
     retries: int = 1
     target_impact: float = 0.05
     ladder: tuple[int, ...] = DEFAULT_LADDER
-    request_pause: float = 1.1  # seconds between live router calls
+    #: Scale applied to the per-source request spacing below.  0 disables the
+    #: pause (tests, offline); 1.0 is polite enough for the public endpoints.
+    pause_scale: float = 1.0
+    base_path: str = ""  # e.g. "/soundings" when served behind a reverse proxy
+    port: int = 8000
     out_dir: Path = PROJECT_ROOT / "demo_output"
 
     @property
     def live(self) -> bool:
         return self.mode == "live"
+
+    def pause_for(self, source: str) -> float:
+        """Seconds to leave between two live calls to the same source.
+
+        GeckoTerminal and the public Coingecko tier allow ~30 requests/min, so
+        two seconds is the polite floor; Jupiter's lite router is more generous
+        and the public RPC throttles per method.  Offline mode never sleeps.
+        """
+        if not self.live or self.pause_scale <= 0:
+            return 0.0
+        base = {"coingecko": 2.6, "geckoterminal": 2.6,
+                "jupiter": 0.35, "solana-rpc": 0.5}.get(source, 0.5)
+        return base * self.pause_scale
 
     @classmethod
     def from_env(cls, mode: str | None = None, fixture_dir: str | Path | None = None) -> "Settings":
@@ -59,10 +76,31 @@ class Settings:
         key = os.environ.get("COINGECKO_API_KEY") or None
         rpc = os.environ.get("SOUNDINGS_RPC_URL") or RPC_URL
         timeout = float(os.environ.get("SOUNDINGS_TIMEOUT", "25"))
+        pause = float(os.environ.get("SOUNDINGS_PAUSE_SCALE", "1"))
+        base_path = _normalise_base_path(os.environ.get("SOUNDINGS_BASE_PATH", ""))
+        port = int(os.environ.get("PORT") or os.environ.get("SOUNDINGS_PORT") or 8000)
         return cls(
             mode=resolved_mode,
             cg_api_key=key,
             fixture_dir=Path(fixture_dir) if fixture_dir else DEFAULT_FIXTURE_DIR,
             rpc_url=rpc,
             timeout=timeout,
+            pause_scale=pause,
+            base_path=base_path,
+            port=port,
         )
+
+
+def _normalise_base_path(value: str) -> str:
+    """``/soundings/`` -> ``/soundings``; ``/`` -> ``""``.
+
+    A deployment behind a path prefix (the reference deployment lives at
+    ``/soundings/``) needs its form action and links to carry that prefix, or
+    the mint box posts to the wrong path.
+    """
+    text = (value or "").strip()
+    if not text or text == "/":
+        return ""
+    if not text.startswith("/"):
+        text = "/" + text
+    return text.rstrip("/")

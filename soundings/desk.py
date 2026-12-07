@@ -33,7 +33,8 @@ DESK: tuple[TokenRef, ...] = (
         decimals=6,
         quote_mint=SOL,
         venue="pumpswap",
-        note="high volume, tiny reserve",
+        note="picked because its 24h volume was large against a thin reserve at "
+             "selection time (a selection reason, not a claim about this snapshot)",
     ),
     TokenRef(
         symbol="STONK",

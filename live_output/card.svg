@@ -8,14 +8,19 @@
     .num { fill: #e8eefc; font: 500 20px 'Helvetica Neue', Arial, sans-serif; }
     .reported { fill: #26364f; }
     .depth { fill: #6fd3c7; }
+    .colhead { fill: #8fa3c4; font: 400 15px 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.04em; }
     .foot { fill: #6d7f9c; font: 400 16px 'Helvetica Neue', Arial, sans-serif; }
   </style>
   <rect class="bg" width="1200" height="630"/>
   <text x="60" y="80" class="title">Soundings</text>
   <text x="60" y="116" class="sub">How deep is Solana's long tail, really?</text>
-  <text x="60" y="160" class="sub">reported liquidity (dark) vs. selling capacity before a 5% drop (light)</text>
-  <text x="60" y="205" class="big">$1.41M</text>
-  <text x="250" y="205" class="sub">of $129.57M reported liquidity can actually leave</text>
-  <text x="60" y="264" class="sym">ANT</text><rect x="200" y="250" width="32.6" height="14" rx="3" class="reported"/><rect x="200" y="266" width="6.7" height="14" rx="3" class="depth"/><text x="860" y="264" class="num">$1.32M</text><text x="1000" y="264" class="sub">23.3%</text><text x="60" y="322" class="sym">STONK</text><rect x="200" y="308" width="620.0" height="14" rx="3" class="reported"/><rect x="200" y="324" width="1.2" height="14" rx="3" class="depth"/><text x="860" y="322" class="num">$91,363</text><text x="1000" y="322" class="sub">4.9%</text><text x="60" y="380" class="sym">Qern</text><rect x="200" y="366" width="1.0" height="14" rx="3" class="reported"/><rect x="200" y="382" width="1.2" height="14" rx="3" class="depth"/><text x="860" y="380" class="num">$3,677</text><text x="1000" y="380" class="sub">1.9%</text><text x="60" y="438" class="sym">Buffett</text><rect x="200" y="424" width="0.6" height="14" rx="3" class="reported"/><rect x="200" y="440" width="1.2" height="14" rx="3" class="depth"/><text x="860" y="438" class="num">$2,004</text><text x="1000" y="438" class="sub">1.6%</text>
-  <text x="60" y="590" class="foot">source: Coingecko API · GeckoTerminal · Jupiter quotes · Solana RPC — every figure carries a citation in the full report</text>
+  <text x="60" y="160" class="sub">reported TVL (dark) vs. depth at a price impact of ≤5% (light), interpolated between measured quotes</text>
+  <text x="60" y="205" class="big">~$931,412</text>
+  <text x="250" y="205" class="sub">of $6,366,111 § cash-quoted liquidity could be sold at that impact (an estimate, not a quote at that size)</text>
+  <text x="60" y="232" class="foot">cash-quoted basis; bars are scaled to reported TVL; the percentage column is depth ÷ cash-quoted TVL</text>
+  <text x="1000" y="232" class="colhead">cash basis</text>
+  <text x="60" y="264" class="sym">ANT §</text><rect x="200" y="250" width="620.0" height="14" rx="3" class="reported"/><rect x="200" y="266" width="94.6" height="14" rx="3" class="depth"/><text x="860" y="264" class="num">$855,758</text><text x="1180" y="264" class="sub" text-anchor="end" style="font-size:15px">17.8% (direction unknown)</text><title>ANT: $5.61M, depth $855,758</title><text x="60" y="322" class="sym">STONK §</text><rect x="200" y="308" width="317.0" height="14" rx="3" class="reported"/><rect x="200" y="324" width="8.4" height="14" rx="3" class="depth"/><text x="860" y="322" class="num">$75,654</text><text x="1180" y="322" class="sub" text-anchor="end" style="font-size:15px">4.8% (direction unknown)</text><title>STONK: $2.87M, depth $75,654</title>
+  <text x="60" y="584" class="foot"><a href="https://www.coingecko.com/en/api">Coingecko API</a> · <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · <a href="https://station.jup.ag/docs/apis/swap-api">Jupiter</a> · <a href="https://solana.com/docs/rpc">Solana RPC</a> — every figure carries a citation in the full report</text>
+  <text x="60" y="602" class="foot">Soundings 0.6.10 · github.com/hhddyhiid/soundings · ≥ lower bound · ~ estimate or sum containing one</text>
+  <text x="60" y="620" class="foot" style="font-size:15px">§ = floor, a floor input, or a total containing one: a pool field or a pool-list page was missing this run; the thinnest depth bar is drawn at a minimum width, not to scale</text>
 </svg>

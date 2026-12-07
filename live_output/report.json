@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:42:01Z",
+  "generated_at": "2026-12-07T01:42:04Z",
   "mode": "live",
   "target_impact": 0.05,
   "ladder": [
@@ -12,18 +12,68 @@
     1000000,
     3000000
   ],
-  "headline": "4 of Solana's most-traded long-tail tokens hold $8,028,352 of cash-quoted liquidity, but only $1,412,780 of it can leave before a 5% drop (17.6%); the median token lets you out with $47,520.",
+  "headline": "5 of 5 tokens have a readable cash-quoted TVL — $6,366,111 in all — and 2 of 5 have an exit-depth figure; across the 2 where both were read, only an estimated $931,412 of that $6,366,111 could be sold at a price impact of ≤5%, interpolated between measured quotes (the depth-to-cash ratio is 14.6% with the direction unknown — the printed figure could be above or below the truth), and the median of the 2 tokens with a depth is an estimated $465,706. Every token with a measured ladder lists its largest quoted sale inside the target under the desk. The TVL and volume of STONK and ANT are floors: a pool field or a page of the token's pool list was missing, so those sums are lower bounds, not complete totals. The depth-yield ratio divides an interpolated depth by a cash-quoted TVL that is a floor for STONK and ANT: the denominator error pushes the true ratio down and the interpolation can sit either side of the printed size, so the ratio may lie on either side of the figure printed.",
+  "position_usd": null,
   "aggregate": {
-    "count": 4,
-    "total_reported_liquidity_usd": 129572198.52,
-    "total_basis_liquidity_usd": 8028352.07,
-    "total_off_quote_usd": 121543846.45,
-    "total_depth_usd": 1412780.38,
-    "median_depth_usd": 47520.0,
-    "median_depth_yield": 0.033797,
-    "median_churn": 2968.749,
-    "shallow_count": 2,
-    "volume_weighted_depth_yield": 0.175974
+    "count": 2,
+    "tokens_total": 5,
+    "cash_measured_count": 5,
+    "basis_with_depth_count": 2,
+    "basis_floor_symbols": [
+      "STONK",
+      "ANT"
+    ],
+    "yield_without_direction_method": "null = no claimable bound (complete cash-quoted denominator with an interpolated depth); unknown-direction = no direction is claimed (a floor denominator combined with a depth that is a lower bound, an interpolation or an estimate: the floor lowers the true ratio, while a lower bound sits at or above the printed figure and an interpolation or an estimate need not), each token's depth_yield_bound says which",
+    "yield_without_direction_symbols": [
+      "STONK",
+      "ANT"
+    ],
+    "total_basis_with_depth_usd": 6366111.09,
+    "partial_liquidity_symbols": [
+      "STONK",
+      "ANT"
+    ],
+    "tvl_floor_symbols": [
+      "STONK",
+      "ANT"
+    ],
+    "volume_floor_symbols": [
+      "STONK",
+      "ANT"
+    ],
+    "zero_reserve_cash_symbols": [],
+    "no_cash_pool_symbols": [],
+    "unknown_liquidity_symbols": [],
+    "lower_bound_depth_symbols": [],
+    "estimated_depth_symbols": [],
+    "unmeasured_cash_symbols": [],
+    "unmeasured_liquidity_symbols": [],
+    "total_reported_liquidity_usd": 8473075.16,
+    "total_basis_liquidity_usd": 6366111.1,
+    "total_basis_including_unmeasured_usd": 6366111.1,
+    "total_off_quote_usd": 2106964.06,
+    "total_depth_usd": 931412.16,
+    "total_depth_on_cash_basis_usd": 931412.16,
+    "median_depth_usd": 465706.08,
+    "median_depth_yield": 0.113301,
+    "median_churn": 24.11,
+    "median_depth_samples": 2,
+    "median_depth_kinds": [
+      "interpolated"
+    ],
+    "median_depth_yield_samples": 2,
+    "median_churn_samples": 2,
+    "depth_kinds": [
+      "interpolated"
+    ],
+    "ratio_depth_kinds": [
+      "interpolated"
+    ],
+    "no_depth_all_router": true,
+    "representative_kind": null,
+    "shallow_count": 0,
+    "depth_to_cash_yield": 0.146308,
+    "depth_to_cash_yield_definition": "sum of exit depth at the target (interpolated between quoted rungs where no size was quoted) divided by the cash-quoted TVL of the same tokens; not volume-weighted"
   },
   "tokens": [
     {
@@ -31,32 +81,59 @@
       "mint": "DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus",
       "quote_mint": "So11111111111111111111111111111111111111112",
       "venue": "pumpswap",
-      "note": "launched hours before the snapshot",
-      "price_usd": null,
-      "reported_liquidity_usd": 206248.6122,
+      "note": "no 24h volume in this snapshot; reported reserve <$1",
+      "price_usd": 0.0001273017366,
+      "reported_liquidity_usd": 9.45418762283997e-07,
       "reported_liquidity_basis": "indexer TVL across every listed pool (both sides)",
       "off_quote_usd": 0.0,
-      "cash_liquidity_usd": 206248.6122,
+      "cash_liquidity_usd": 9.45418762283997e-07,
+      "cash_zero_reason": null,
       "pool_count": 1,
-      "volume_24h_usd": 25192904.314262,
+      "pools_complete": true,
+      "pools_partial": false,
+      "pools_pages_read": 1,
+      "liquidity_partial": false,
+      "reserve_partial": false,
+      "volume_partial": false,
+      "pool_source": "geckoterminal",
+      "pool_status": 200,
+      "router_liquidity_usd": 6.893924978870612e-08,
+      "trades_24h": 0,
+      "unique_traders_24h": 0,
+      "top_pool_share": 1.0,
+      "liquidity_to_float": 7.42659941273016e-12,
+      "volume_24h_usd": 0.0,
       "market_cap_usd": null,
-      "supply": 1000000000.0,
+      "supply": 999999746.15584,
       "depth": null,
       "depth_yield": null,
+      "depth_yield_bound": null,
       "depth_share_of_reported": null,
       "churn": null,
       "fragility": null,
       "impact_at_10k_bps": null,
+      "trades_per_trader": null,
+      "volume_per_trader_usd": null,
+      "position_usd": null,
+      "position_cost_bps": null,
+      "position_cost_kind": null,
+      "position_share_of_depth": null,
       "quotes": [],
       "wallets": [],
       "warnings": [
-        "no price: ladder skipped"
+        "Coingecko pool list answered 401 needs API key; GeckoTerminal used",
+        "price taken from the indexer snapshot; /price/v3 returned a row without a usable price",
+        "no usable quote rung: 8 of 8 rungs asked failed — {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"} (HTTP 400)"
       ],
       "evidence": {
+        "pools": "pools.solve",
         "price": "price.solve",
+        "router_liq": "router_liq.solve",
         "liquidity": "liq.solve",
         "cash": "cash.solve",
         "volume": "vol.solve",
+        "trades": "flow.solve.trades",
+        "wallets": "flow.solve.wallets",
         "supply": "supply.solve"
       }
     },
@@ -65,139 +142,60 @@
       "mint": "B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9",
       "quote_mint": "So11111111111111111111111111111111111111112",
       "venue": "pumpswap",
-      "note": "a memecoin on a single pump.fun pool",
-      "price_usd": 9.380001282249589e-05,
-      "reported_liquidity_usd": 122327.5164,
+      "note": "no 24h volume in this snapshot; reported reserve <$1",
+      "price_usd": 0.0001350253555,
+      "reported_liquidity_usd": 1.073031714e-06,
       "reported_liquidity_basis": "indexer TVL across every listed pool (both sides)",
       "off_quote_usd": 0.0,
-      "cash_liquidity_usd": 122327.5164,
+      "cash_liquidity_usd": 1.073031714e-06,
+      "cash_zero_reason": null,
       "pool_count": 1,
-      "volume_24h_usd": 20609635.1222963,
+      "pools_complete": true,
+      "pools_partial": false,
+      "pools_pages_read": 1,
+      "liquidity_partial": false,
+      "reserve_partial": false,
+      "volume_partial": false,
+      "pool_source": "geckoterminal",
+      "pool_status": 200,
+      "router_liquidity_usd": 6.82672615686704e-08,
+      "trades_24h": 0,
+      "unique_traders_24h": 0,
+      "top_pool_share": 1.0,
+      "liquidity_to_float": 7.946897850649789e-12,
+      "volume_24h_usd": 0.0,
       "market_cap_usd": null,
-      "supply": 1000000000.0,
-      "depth": {
-        "target": 0.05,
-        "depth_usd": 2003.79,
-        "method": "measured",
-        "bounded": true,
-        "note": "log-log interpolation between measured quotes",
-        "lower": {
-          "size_usd": 1000,
-          "impact": 0.033374,
-          "proceeds_usd": 965.82,
-          "total_cost": 0.034179,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.1000"
-        },
-        "upper": {
-          "size_usd": 3000,
-          "impact": 0.063228,
-          "proceeds_usd": 2807.98,
-          "total_cost": 0.064007,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.3000"
-        }
-      },
-      "depth_yield": 0.016380502985925343,
-      "depth_share_of_reported": 0.016380502985925343,
-      "churn": 10285.346127340807,
-      "fragility": 96.7,
-      "impact_at_10k_bps": 1546.1,
-      "quotes": [
-        {
-          "size_usd": 1000,
-          "impact": 0.033374,
-          "proceeds_usd": 965.82,
-          "total_cost": 0.034179,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.1000"
-        },
-        {
-          "size_usd": 3000,
-          "impact": 0.063228,
-          "proceeds_usd": 2807.98,
-          "total_cost": 0.064007,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.3000"
-        },
-        {
-          "size_usd": 10000,
-          "impact": 0.154609,
-          "proceeds_usd": 8446.87,
-          "total_cost": 0.155313,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.10000"
-        },
-        {
-          "size_usd": 30000,
-          "impact": 0.339351,
-          "proceeds_usd": 19817.3,
-          "total_cost": 0.339423,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.30000"
-        },
-        {
-          "size_usd": 100000,
-          "impact": 0.625242,
-          "proceeds_usd": 37471.64,
-          "total_cost": 0.625284,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.100000"
-        },
-        {
-          "size_usd": 300000,
-          "impact": 0.832429,
-          "proceeds_usd": 50265.79,
-          "total_cost": 0.832447,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.300000"
-        },
-        {
-          "size_usd": 1000000,
-          "impact": 0.942906,
-          "proceeds_usd": 57087.94,
-          "total_cost": 0.942912,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.1000000"
-        },
-        {
-          "size_usd": 3000000,
-          "impact": 0.980201,
-          "proceeds_usd": 59390.98,
-          "total_cost": 0.980203,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.buffett.3000000"
-        }
-      ],
+      "supply": 999999074.206996,
+      "depth": null,
+      "depth_yield": null,
+      "depth_yield_bound": null,
+      "depth_share_of_reported": null,
+      "churn": null,
+      "fragility": null,
+      "impact_at_10k_bps": null,
+      "trades_per_trader": null,
+      "volume_per_trader_usd": null,
+      "position_usd": null,
+      "position_cost_bps": null,
+      "position_cost_kind": null,
+      "position_share_of_depth": null,
+      "quotes": [],
       "wallets": [],
-      "warnings": [],
+      "warnings": [
+        "Coingecko pool list answered 429 rate limited; GeckoTerminal used",
+        "price taken from pool snapshots; /price/v3 returned a row without a usable price",
+        "no usable quote rung: 8 of 8 rungs asked failed — {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"} (HTTP 400)"
+      ],
       "evidence": {
+        "pools": "pools.buffett",
         "price": "price.buffett",
+        "router_liq": "router_liq.buffett",
         "liquidity": "liq.buffett",
         "cash": "cash.buffett",
         "volume": "vol.buffett",
-        "supply": "supply.buffett",
-        "depth": "depth.buffett"
+        "trades": "flow.buffett.trades",
+        "wallets": "flow.buffett.wallets",
+        "supply": "supply.buffett"
       }
     },
     {
@@ -205,139 +203,60 @@
       "mint": "6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD",
       "quote_mint": "So11111111111111111111111111111111111111112",
       "venue": "pumpswap",
-      "note": "high volume, tiny reserve",
-      "price_usd": 0.00023264121577331207,
-      "reported_liquidity_usd": 197761.8961,
+      "note": "no 24h volume in this snapshot; reported reserve <$1",
+      "price_usd": 9.062381689e-05,
+      "reported_liquidity_usd": 0.0058,
       "reported_liquidity_basis": "indexer TVL across every listed pool (both sides)",
       "off_quote_usd": 0.0,
-      "cash_liquidity_usd": 197761.8961,
+      "cash_liquidity_usd": 0.0058,
+      "cash_zero_reason": null,
       "pool_count": 1,
-      "volume_24h_usd": 20891291.3441792,
+      "pools_complete": true,
+      "pools_partial": false,
+      "pools_pages_read": 1,
+      "liquidity_partial": false,
+      "reserve_partial": false,
+      "volume_partial": false,
+      "pool_source": "geckoterminal",
+      "pool_status": 200,
+      "router_liquidity_usd": 6.82672615686704e-08,
+      "trades_24h": 0,
+      "unique_traders_24h": 0,
+      "top_pool_share": 1.0,
+      "liquidity_to_float": 6.400089493243529e-08,
+      "volume_24h_usd": 0.0,
       "market_cap_usd": null,
-      "supply": 999999970.871869,
-      "depth": {
-        "target": 0.05,
-        "depth_usd": 3677.01,
-        "method": "measured",
-        "bounded": true,
-        "note": "log-log interpolation between measured quotes",
-        "lower": {
-          "size_usd": 3000,
-          "impact": 0.043055,
-          "proceeds_usd": 2869.32,
-          "total_cost": 0.043558,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.3000"
-        },
-        "upper": {
-          "size_usd": 10000,
-          "impact": 0.104303,
-          "proceeds_usd": 8952.26,
-          "total_cost": 0.104774,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.10000"
-        }
-      },
-      "depth_yield": 0.018593115825666657,
-      "depth_share_of_reported": 0.018593115825666657,
-      "churn": 5681.597888697399,
-      "fragility": 96.3,
-      "impact_at_10k_bps": 1043.0,
-      "quotes": [
-        {
-          "size_usd": 1000,
-          "impact": 0.023986,
-          "proceeds_usd": 975.5,
-          "total_cost": 0.0245,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.1000"
-        },
-        {
-          "size_usd": 3000,
-          "impact": 0.043055,
-          "proceeds_usd": 2869.32,
-          "total_cost": 0.043558,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.3000"
-        },
-        {
-          "size_usd": 10000,
-          "impact": 0.104303,
-          "proceeds_usd": 8952.26,
-          "total_cost": 0.104774,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.10000"
-        },
-        {
-          "size_usd": 30000,
-          "impact": 0.242775,
-          "proceeds_usd": 22704.79,
-          "total_cost": 0.243174,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.30000"
-        },
-        {
-          "size_usd": 100000,
-          "impact": 0.508612,
-          "proceeds_usd": 49112.96,
-          "total_cost": 0.50887,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.100000"
-        },
-        {
-          "size_usd": 300000,
-          "impact": 0.754694,
-          "proceeds_usd": 73552.94,
-          "total_cost": 0.754824,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.300000"
-        },
-        {
-          "size_usd": 1000000,
-          "impact": 0.910888,
-          "proceeds_usd": 89065.45,
-          "total_cost": 0.910935,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.1000000"
-        },
-        {
-          "size_usd": 3000000,
-          "impact": 0.968391,
-          "proceeds_usd": 94776.48,
-          "total_cost": 0.968408,
-          "routes": [
-            "Pump.fun Amm"
-          ],
-          "evidence": "quote.qern.3000000"
-        }
-      ],
+      "supply": 999999071.871009,
+      "depth": null,
+      "depth_yield": null,
+      "depth_yield_bound": null,
+      "depth_share_of_reported": null,
+      "churn": null,
+      "fragility": null,
+      "impact_at_10k_bps": null,
+      "trades_per_trader": null,
+      "volume_per_trader_usd": null,
+      "position_usd": null,
+      "position_cost_bps": null,
+      "position_cost_kind": null,
+      "position_share_of_depth": null,
+      "quotes": [],
       "wallets": [],
-      "warnings": [],
+      "warnings": [
+        "Coingecko pool list answered 401 needs API key; GeckoTerminal used",
+        "price taken from pool snapshots; /price/v3 returned a row without a usable price",
+        "no usable quote rung: 8 of 8 rungs asked failed — {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"} (HTTP 400)"
+      ],
       "evidence": {
+        "pools": "pools.qern",
         "price": "price.qern",
+        "router_liq": "router_liq.qern",
         "liquidity": "liq.qern",
         "cash": "cash.qern",
         "volume": "vol.qern",
-        "supply": "supply.qern",
-        "depth": "depth.qern"
+        "trades": "flow.qern.trades",
+        "wallets": "flow.qern.wallets",
+        "supply": "supply.qern"
       }
     },
     {
@@ -345,155 +264,207 @@
       "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
       "quote_mint": "So11111111111111111111111111111111111111112",
       "venue": "meteora-dlmm",
-      "note": "mid-cap token routed across four venues",
-      "price_usd": 0.062115502761473415,
-      "reported_liquidity_usd": 122607441.6912,
-      "reported_liquidity_basis": "indexer TVL across every listed pool (both sides)",
-      "off_quote_usd": 120742951.551,
-      "cash_liquidity_usd": 1864490.1401999998,
+      "note": "$3.03M traded in 24h against $75,654 of exit depth",
+      "price_usd": 0.04870401796680393,
+      "reported_liquidity_usd": 2866355.0537,
+      "reported_liquidity_basis": "indexer TVL across the 20 pool(s) read before the list ended (page 2 of the token's pool list answered 429 rate limited); a floor, not a complete total",
+      "off_quote_usd": 1298419.61,
+      "cash_liquidity_usd": 1567935.4467,
+      "cash_zero_reason": null,
       "pool_count": 20,
-      "volume_24h_usd": 23379730.430673752,
-      "market_cap_usd": 47665942.6507755,
-      "supply": 763430672.1890254,
+      "pools_complete": false,
+      "pools_partial": true,
+      "pools_pages_read": 1,
+      "liquidity_partial": true,
+      "reserve_partial": true,
+      "volume_partial": true,
+      "pool_source": "geckoterminal",
+      "pool_status": 200,
+      "router_liquidity_usd": 1666856.6195932804,
+      "trades_24h": 51377,
+      "unique_traders_24h": 12389,
+      "top_pool_share": 0.3060022345339918,
+      "liquidity_to_float": 0.07745211801697355,
+      "volume_24h_usd": 3034529.3529718793,
+      "market_cap_usd": 37134753.4099935,
+      "supply": 759857047.2990215,
       "depth": {
         "target": 0.05,
-        "depth_usd": 91362.98,
-        "method": "measured",
+        "depth_usd": 75654.14,
+        "method": "interpolated",
+        "kind": "interpolated",
         "bounded": true,
         "note": "log-log interpolation between measured quotes",
         "lower": {
           "size_usd": 30000,
-          "impact": 0.019121,
-          "proceeds_usd": 29457.27,
-          "total_cost": 0.018091,
+          "impact": 0.025443,
+          "proceeds_usd": 29361.15,
+          "total_cost": 0.021295,
           "routes": [
             "Whirlpool",
-            "Meteora DLMM",
-            "BisonFi"
+            "Raydium CLMM",
+            "Scorch",
+            "Meteora DLMM"
           ],
-          "evidence": "quote.stonk.30000"
+          "evidence": "quote.stonk.30000",
+          "request_note": ""
         },
         "upper": {
           "size_usd": 100000,
-          "impact": 0.054054,
-          "proceeds_usd": 94693.94,
-          "total_cost": 0.053061,
-          "routes": [
-            "Meteora DLMM",
-            "BisonFi",
-            "Whirlpool"
-          ],
-          "evidence": "quote.stonk.100000"
-        }
-      },
-      "depth_yield": 0.049001590084635775,
-      "depth_share_of_reported": 0.0007451666905915299,
-      "churn": 255.89938101513866,
-      "fragility": 78.4,
-      "impact_at_10k_bps": 67.3,
-      "quotes": [
-        {
-          "size_usd": 1000,
-          "impact": 0.002879,
-          "proceeds_usd": 996.64,
-          "total_cost": 0.003365,
-          "routes": [
-            "Meteora DLMM"
-          ],
-          "evidence": "quote.stonk.1000"
-        },
-        {
-          "size_usd": 3000,
-          "impact": 0.002583,
-          "proceeds_usd": 2990.79,
-          "total_cost": 0.003069,
+          "impact": 0.061301,
+          "proceeds_usd": 94269.39,
+          "total_cost": 0.057306,
           "routes": [
             "Meteora DLMM",
             "Whirlpool",
             "Raydium CLMM"
           ],
-          "evidence": "quote.stonk.3000"
+          "evidence": "quote.stonk.100000",
+          "request_note": ""
+        },
+        "measured_safe_usd": 30000,
+        "measured_safe_impact": 0.025442742353654967,
+        "next_rung_usd": 100000,
+        "next_rung_impact": 0.06130126431070615
+      },
+      "depth_yield": 0.04825079749114935,
+      "depth_yield_bound": "unknown-direction",
+      "depth_share_of_reported": 0.02639384664515279,
+      "churn": 40.11055475257037,
+      "fragility": 62.6,
+      "impact_at_10k_bps": 145.9,
+      "trades_per_trader": 4.15,
+      "volume_per_trader_usd": 244.93739228120748,
+      "position_usd": null,
+      "position_cost_bps": null,
+      "position_cost_kind": null,
+      "position_share_of_depth": null,
+      "quotes": [
+        {
+          "size_usd": 1000,
+          "impact": 0.006976,
+          "proceeds_usd": 997.25,
+          "total_cost": 0.002749,
+          "routes": [
+            "Meteora DLMM",
+            "Raydium CLMM",
+            "Whirlpool",
+            "BisonFi"
+          ],
+          "evidence": "quote.stonk.1000",
+          "request_note": ""
+        },
+        {
+          "size_usd": 3000,
+          "impact": 0.008181,
+          "proceeds_usd": 2988.12,
+          "total_cost": 0.00396,
+          "routes": [
+            "Raydium CLMM",
+            "Meteora DLMM",
+            "Whirlpool",
+            "BisonFi"
+          ],
+          "evidence": "quote.stonk.3000",
+          "request_note": ""
         },
         {
           "size_usd": 10000,
-          "impact": 0.006735,
-          "proceeds_usd": 9927.81,
-          "total_cost": 0.007219,
+          "impact": 0.01459,
+          "proceeds_usd": 9896.04,
+          "total_cost": 0.010396,
           "routes": [
             "Meteora DLMM",
+            "Raydium CLMM",
+            "Hadron",
             "Whirlpool"
           ],
-          "evidence": "quote.stonk.10000"
+          "evidence": "quote.stonk.10000",
+          "request_note": ""
         },
         {
           "size_usd": 30000,
-          "impact": 0.019121,
-          "proceeds_usd": 29457.27,
-          "total_cost": 0.018091,
+          "impact": 0.025443,
+          "proceeds_usd": 29361.15,
+          "total_cost": 0.021295,
           "routes": [
             "Whirlpool",
-            "Meteora DLMM",
-            "BisonFi"
+            "Raydium CLMM",
+            "Scorch",
+            "Meteora DLMM"
           ],
-          "evidence": "quote.stonk.30000"
+          "evidence": "quote.stonk.30000",
+          "request_note": ""
         },
         {
           "size_usd": 100000,
-          "impact": 0.054054,
-          "proceeds_usd": 94693.94,
-          "total_cost": 0.053061,
+          "impact": 0.061301,
+          "proceeds_usd": 94269.39,
+          "total_cost": 0.057306,
           "routes": [
             "Meteora DLMM",
-            "BisonFi",
-            "Whirlpool"
+            "Whirlpool",
+            "Raydium CLMM"
           ],
-          "evidence": "quote.stonk.100000"
+          "evidence": "quote.stonk.100000",
+          "request_note": ""
         },
         {
           "size_usd": 300000,
-          "impact": 0.137451,
-          "proceeds_usd": 259036.39,
-          "total_cost": 0.136545,
+          "impact": 0.151628,
+          "proceeds_usd": 255594.95,
+          "total_cost": 0.148017,
           "routes": [
             "Whirlpool",
-            "Meteora DLMM",
-            "BisonFi"
+            "Raydium CLMM",
+            "Meteora DLMM"
           ],
-          "evidence": "quote.stonk.300000"
+          "evidence": "quote.stonk.300000",
+          "request_note": ""
         },
         {
           "size_usd": 1000000,
-          "impact": 0.625243,
-          "proceeds_usd": 375150.24,
-          "total_cost": 0.62485,
+          "impact": 0.562175,
+          "proceeds_usd": 439688.26,
+          "total_cost": 0.560312,
           "routes": [
-            "Meteora DLMM",
-            "Manifest",
-            "Whirlpool"
+            "Whirlpool",
+            "Raydium CLMM",
+            "WhaleStreet",
+            "BisonFi"
           ],
-          "evidence": "quote.stonk.1000000"
+          "evidence": "quote.stonk.1000000",
+          "request_note": ""
         },
         {
           "size_usd": 3000000,
-          "impact": 0.997417,
-          "proceeds_usd": 7757.08,
-          "total_cost": 0.997414,
+          "impact": 0.822111,
+          "proceeds_usd": 535939.5,
+          "total_cost": 0.821353,
           "routes": [
-            "Manifest"
+            "Raydium CLMM",
+            "Scorch",
+            "Whirlpool"
           ],
-          "evidence": "quote.stonk.3000000"
+          "evidence": "quote.stonk.3000000",
+          "request_note": ""
         }
       ],
       "wallets": [],
       "warnings": [
-        "98% of reported TVL sits in pools quoted in another token, not in SOL/USDC/USDT"
+        "Coingecko pool list answered 429 rate limited; GeckoTerminal used",
+        "the token's pool list was not read to the end (page 2 of the token's pool list answered 429 rate limited); TVL and volume are floors over the 20 pool(s) that were read, not complete totals"
       ],
       "evidence": {
+        "pools": "pools.stonk",
         "price": "price.stonk",
+        "router_liq": "router_liq.stonk",
         "liquidity": "liq.stonk",
         "cash": "cash.stonk",
         "offquote": "offquote.stonk",
         "volume": "vol.stonk",
+        "trades": "flow.stonk.trades",
+        "wallets": "flow.stonk.wallets",
         "market_cap": "mcap.stonk",
         "supply": "supply.stonk",
         "depth": "depth.stonk"
@@ -504,149 +475,196 @@
       "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "venue": "meteora + raydium-clmm",
-      "note": "tokenised equity; the deepest of the five",
-      "price_usd": 112.84536093618783,
-      "reported_liquidity_usd": 6438418.8008,
-      "reported_liquidity_basis": "indexer TVL across every listed pool (both sides)",
-      "off_quote_usd": 800894.9005000005,
-      "cash_liquidity_usd": 5637523.9003,
-      "pool_count": 20,
-      "volume_24h_usd": 41961009.720224336,
+      "note": "$6.94M traded in 24h against $855,758 of exit depth",
+      "price_usd": 126.54447855143184,
+      "reported_liquidity_usd": 5606720.096,
+      "reported_liquidity_basis": "indexer TVL across the 40 pool(s) read before the list ended (page 3 of the token's pool list answered 429 rate limited); a floor, not a complete total",
+      "off_quote_usd": 808544.45,
+      "cash_liquidity_usd": 4798175.647100001,
+      "cash_zero_reason": null,
+      "pool_count": 40,
+      "pools_complete": false,
+      "pools_partial": true,
+      "pools_pages_read": 2,
+      "liquidity_partial": true,
+      "reserve_partial": true,
+      "volume_partial": true,
+      "pool_source": "geckoterminal",
+      "pool_status": 200,
+      "router_liquidity_usd": 3317214.07840707,
+      "trades_24h": 56985,
+      "unique_traders_24h": 9075,
+      "top_pool_share": 0.5737555820193383,
+      "liquidity_to_float": 1.0131351931120567,
+      "volume_24h_usd": 6939944.68795104,
       "market_cap_usd": null,
-      "supply": 39409.075662,
+      "supply": 43731.892632,
       "depth": {
         "target": 0.05,
-        "depth_usd": 1315736.6,
-        "method": "measured",
+        "depth_usd": 855758.02,
+        "method": "interpolated",
+        "kind": "interpolated",
         "bounded": true,
         "note": "log-log interpolation between measured quotes",
         "lower": {
-          "size_usd": 1000000,
-          "impact": 0.036188,
-          "proceeds_usd": 961787.84,
-          "total_cost": 0.038212,
+          "size_usd": 300000,
+          "impact": 0.011874,
+          "proceeds_usd": 295936.35,
+          "total_cost": 0.013546,
           "routes": [
-            "Meteora DLMM",
-            "Raydium CLMM"
+            "Raydium CLMM",
+            "GoonFi V2",
+            "Meteora DLMM"
           ],
-          "evidence": "quote.ant.1000000"
+          "evidence": "quote.ant.300000",
+          "request_note": ""
         },
         "upper": {
-          "size_usd": 3000000,
-          "impact": 0.132037,
-          "proceeds_usd": 2598421.11,
-          "total_cost": 0.13386,
+          "size_usd": 1000000,
+          "impact": 0.061909,
+          "proceeds_usd": 936503.91,
+          "total_cost": 0.063496,
           "routes": [
-            "Meteora DLMM",
-            "Raydium CLMM"
+            "Raydium CLMM",
+            "Meteora DLMM"
           ],
-          "evidence": "quote.ant.3000000"
-        }
+          "evidence": "quote.ant.1000000",
+          "request_note": ""
+        },
+        "measured_safe_usd": 300000,
+        "measured_safe_impact": 0.01187391946956046,
+        "next_rung_usd": 1000000,
+        "next_rung_impact": 0.06190915099208989
       },
-      "depth_yield": 0.23338909541817673,
-      "depth_share_of_reported": 0.20435710136250887,
-      "churn": 31.89164883681325,
-      "fragility": 30.3,
-      "impact_at_10k_bps": 0.0,
+      "depth_yield": 0.17835070753777627,
+      "depth_yield_bound": "unknown-direction",
+      "depth_share_of_reported": 0.15263077287580948,
+      "churn": 8.109704511299126,
+      "fragility": 23.5,
+      "impact_at_10k_bps": 2.1,
+      "trades_per_trader": 6.28,
+      "volume_per_trader_usd": 764.7321970193984,
+      "position_usd": null,
+      "position_cost_bps": null,
+      "position_cost_kind": null,
+      "position_share_of_depth": null,
       "quotes": [
         {
           "size_usd": 1000,
           "impact": 0.0,
-          "proceeds_usd": 999.19,
-          "total_cost": 0.000814,
+          "proceeds_usd": 998.58,
+          "total_cost": 0.001423,
           "routes": [
-            "Meteora DLMM"
+            "GoonFi V2"
           ],
-          "evidence": "quote.ant.1000"
+          "evidence": "quote.ant.1000",
+          "request_note": ""
         },
         {
           "size_usd": 3000,
           "impact": 0.0,
-          "proceeds_usd": 2997.23,
-          "total_cost": 0.000924,
+          "proceeds_usd": 2995.25,
+          "total_cost": 0.001583,
           "routes": [
-            "Meteora DLMM",
-            "GoonFi V2"
+            "Whirlpool",
+            "GoonFi V2",
+            "Manifest"
           ],
-          "evidence": "quote.ant.3000"
+          "evidence": "quote.ant.3000",
+          "request_note": ""
         },
         {
           "size_usd": 10000,
-          "impact": 0.0,
-          "proceeds_usd": 9988.96,
-          "total_cost": 0.001104,
+          "impact": 0.000213,
+          "proceeds_usd": 9980.95,
+          "total_cost": 0.001905,
           "routes": [
-            "GoonFi V2",
-            "Meteora DLMM"
+            "Archer",
+            "Whirlpool",
+            "GoonFi V2"
           ],
-          "evidence": "quote.ant.10000"
+          "evidence": "quote.ant.10000",
+          "request_note": ""
         },
         {
           "size_usd": 30000,
-          "impact": 0.0,
-          "proceeds_usd": 29950.68,
-          "total_cost": 0.001644,
+          "impact": 0.00098,
+          "proceeds_usd": 29919.91,
+          "total_cost": 0.00267,
           "routes": [
             "Meteora DLMM",
             "GoonFi V2"
           ],
-          "evidence": "quote.ant.30000"
+          "evidence": "quote.ant.30000",
+          "request_note": ""
         },
         {
           "size_usd": 100000,
-          "impact": 0.001208,
-          "proceeds_usd": 99669.49,
-          "total_cost": 0.003305,
+          "impact": 0.002899,
+          "proceeds_usd": 99541.42,
+          "total_cost": 0.004586,
           "routes": [
             "Raydium CLMM",
-            "Meteora DLMM",
-            "GoonFi V2"
+            "GoonFi V2",
+            "Meteora DLMM"
           ],
-          "evidence": "quote.ant.100000"
+          "evidence": "quote.ant.100000",
+          "request_note": ""
         },
         {
           "size_usd": 300000,
-          "impact": 0.006413,
-          "proceeds_usd": 297450.25,
-          "total_cost": 0.008499,
+          "impact": 0.011874,
+          "proceeds_usd": 295936.35,
+          "total_cost": 0.013546,
           "routes": [
-            "Meteora DLMM",
+            "Raydium CLMM",
             "GoonFi V2",
-            "Raydium CLMM"
+            "Meteora DLMM"
           ],
-          "evidence": "quote.ant.300000"
+          "evidence": "quote.ant.300000",
+          "request_note": ""
         },
         {
           "size_usd": 1000000,
-          "impact": 0.036188,
-          "proceeds_usd": 961787.84,
-          "total_cost": 0.038212,
+          "impact": 0.061909,
+          "proceeds_usd": 936503.91,
+          "total_cost": 0.063496,
           "routes": [
-            "Meteora DLMM",
-            "Raydium CLMM"
+            "Raydium CLMM",
+            "Meteora DLMM"
           ],
-          "evidence": "quote.ant.1000000"
+          "evidence": "quote.ant.1000000",
+          "request_note": ""
         },
         {
           "size_usd": 3000000,
-          "impact": 0.132037,
-          "proceeds_usd": 2598421.11,
-          "total_cost": 0.13386,
+          "impact": 0.176537,
+          "proceeds_usd": 2465681.99,
+          "total_cost": 0.178106,
           "routes": [
-            "Meteora DLMM",
-            "Raydium CLMM"
+            "Raydium CLMM",
+            "GoonFi V2",
+            "Meteora DLMM"
           ],
-          "evidence": "quote.ant.3000000"
+          "evidence": "quote.ant.3000000",
+          "request_note": ""
         }
       ],
       "wallets": [],
-      "warnings": [],
+      "warnings": [
+        "Coingecko pool list answered 429 rate limited; GeckoTerminal used",
+        "the token's pool list was not read to the end (page 3 of the token's pool list answered 429 rate limited); TVL and volume are floors over the 40 pool(s) that were read, not complete totals"
+      ],
       "evidence": {
+        "pools": "pools.ant",
         "price": "price.ant",
+        "router_liq": "router_liq.ant",
         "liquidity": "liq.ant",
         "cash": "cash.ant",
         "offquote": "offquote.ant",
         "volume": "vol.ant",
+        "trades": "flow.ant.trades",
+        "wallets": "flow.ant.wallets",
         "supply": "supply.ant",
         "depth": "depth.ant"
       }
@@ -655,97 +673,228 @@
   "sources": [
     {
       "source": "coingecko",
-      "requests": 3,
-      "ok": 3,
-      "refused": [],
-      "fetched_at": "2026-12-03T05:41:57Z"
-    },
-    {
-      "source": "jupiter",
-      "requests": 42,
-      "ok": 41,
+      "requests": 8,
+      "ok": 0,
       "refused": [
         {
-          "status": 0,
-          "endpoint": "/price/v3"
+          "status": 401,
+          "endpoint": "/onchain/networks/solana/pools"
+        },
+        {
+          "status": 401,
+          "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus/pools?page=1"
+        },
+        {
+          "status": 429,
+          "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9/pools?page=1"
+        },
+        {
+          "status": 401,
+          "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD/pools?page=1"
+        },
+        {
+          "status": 429,
+          "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=1"
+        },
+        {
+          "status": 429,
+          "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=1"
+        },
+        {
+          "status": 429,
+          "endpoint": "/onchain/networks/solana/new_pools"
+        },
+        {
+          "status": 429,
+          "endpoint": "/coins/markets"
         }
       ],
-      "fetched_at": "2026-12-03T05:41:57Z"
+      "fetched_at": "2026-12-07T01:40:36Z"
     },
     {
       "source": "geckoterminal",
-      "requests": 18,
-      "ok": 18,
-      "refused": [],
-      "fetched_at": "2026-12-03T05:41:57Z"
+      "requests": 46,
+      "ok": 44,
+      "refused": [
+        {
+          "status": 429,
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=2"
+        },
+        {
+          "status": 429,
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=3"
+        }
+      ],
+      "fetched_at": "2026-12-07T01:40:37Z"
+    },
+    {
+      "source": "jupiter",
+      "requests": 50,
+      "ok": 26,
+      "refused": [
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=7855352383308&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=23566057149923&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=78553523833076&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=235660571499226&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=785535238330755&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=2356605714992264&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=7855352383307549&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=23566057149922648&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=7406016420375&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=22218049261126&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=74060164203752&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=222180492611256&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=740601642037521&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=2221804926112563&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=7406016420375209&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=22218049261125624&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=11034626815750&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=33103880447250&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=110346268157499&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=331038804472496&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=1103462681574987&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=3310388044724962&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=11034626815749870&slippageBps=500"
+        },
+        {
+          "status": 400,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=33103880447249612&slippageBps=500"
+        }
+      ],
+      "fetched_at": "2026-12-07T01:40:39Z"
     },
     {
       "source": "solana-rpc",
       "requests": 5,
       "ok": 5,
       "refused": [],
-      "fetched_at": "2026-12-03T05:41:57Z"
+      "fetched_at": "2026-12-07T01:40:45Z"
     }
   ],
   "launches": {
-    "available": true,
-    "status": 200,
-    "count": 20,
-    "thin_count": 4,
-    "with_reserve": 11,
-    "sample": [
-      {
-        "name": "MONY / SOL",
-        "dex": "",
-        "reserve_usd": null,
-        "volume_24h_usd": 17.3624578475,
-        "created_at": "2026-12-03T05:41:22Z"
-      },
-      {
-        "name": "QTC / SOL",
-        "dex": "",
-        "reserve_usd": null,
-        "volume_24h_usd": 2049.9017864463,
-        "created_at": "2026-12-03T05:41:20Z"
-      },
-      {
-        "name": "BOUNTY / SOL",
-        "dex": "",
-        "reserve_usd": null,
-        "volume_24h_usd": 207.3397705988,
-        "created_at": "2026-12-03T05:41:16Z"
-      },
-      {
-        "name": "GLV / SOL",
-        "dex": "",
-        "reserve_usd": null,
-        "volume_24h_usd": 135.8915168942,
-        "created_at": "2026-12-03T05:41:11Z"
-      },
-      {
-        "name": "CRASH / SOL",
-        "dex": "",
-        "reserve_usd": null,
-        "volume_24h_usd": 1.0796051861,
-        "created_at": "2026-12-03T05:41:07Z"
-      }
-    ]
+    "available": false,
+    "status": 429
+  },
+  "market_context": {
+    "available": false,
+    "status": 429
   },
   "warnings": [
-    "Solve: no price: ladder skipped",
-    "STONK: 98% of reported TVL sits in pools quoted in another token, not in SOL/USDC/USDT",
-    "no ladder for: Solve"
+    "Solve: Coingecko pool list answered 401 needs API key; GeckoTerminal used",
+    "Solve: price taken from the indexer snapshot; /price/v3 returned a row without a usable price",
+    "Solve: no usable quote rung: 8 of 8 rungs asked failed — {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"} (HTTP 400)",
+    "Buffett: Coingecko pool list answered 429 rate limited; GeckoTerminal used",
+    "Buffett: price taken from pool snapshots; /price/v3 returned a row without a usable price",
+    "Buffett: no usable quote rung: 8 of 8 rungs asked failed — {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"} (HTTP 400)",
+    "Qern: Coingecko pool list answered 401 needs API key; GeckoTerminal used",
+    "Qern: price taken from pool snapshots; /price/v3 returned a row without a usable price",
+    "Qern: no usable quote rung: 8 of 8 rungs asked failed — {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"} (HTTP 400)",
+    "STONK: Coingecko pool list answered 429 rate limited; GeckoTerminal used",
+    "STONK: the token's pool list was not read to the end (page 2 of the token's pool list answered 429 rate limited); TVL and volume are floors over the 20 pool(s) that were read, not complete totals",
+    "ANT: Coingecko pool list answered 429 rate limited; GeckoTerminal used",
+    "ANT: the token's pool list was not read to the end (page 3 of the token's pool list answered 429 rate limited); TVL and volume are floors over the 40 pool(s) that were read, not complete totals",
+    "no ladder for: Solve, Buffett, Qern"
   ],
   "evidence": [
     {
       "key": "source.cg.pools",
       "label": "Coingecko pool universe",
-      "value": 20,
+      "value": null,
       "unit": "pools",
       "source": "coingecko",
-      "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/pools?page=1&sort=h24_volume_usd_desc",
+      "endpoint": "/onchain/networks/solana/pools",
+      "status": 401,
+      "fetched_at": "2026-12-07T01:40:36Z",
+      "note": "{\"status\":{\"timestamp\":\"2026-12-07T01:40:37.025Z\",\"error_code\":401,\"error_message\":\"Requests without API key are not all"
+    },
+    {
+      "key": "source.gt.pools.p1",
+      "label": "GeckoTerminal pool universe, page 1",
+      "value": 20,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1&sort=h24_volume_usd_desc",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:37Z",
+      "note": ""
+    },
+    {
+      "key": "source.gt.pools.p2",
+      "label": "GeckoTerminal pool universe, page 2",
+      "value": 20,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools?page=2&sort=h24_volume_usd_desc",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:39Z",
       "note": ""
     },
     {
@@ -756,613 +905,1042 @@
       "source": "jupiter",
       "endpoint": "https://lite-api.jup.ag/price/v3?ids=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus,B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9,6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:39Z",
       "note": ""
+    },
+    {
+      "key": "pools_cg.solve",
+      "label": "Solve Coingecko pool list",
+      "value": null,
+      "unit": "pools",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus/pools?page=1",
+      "status": 401,
+      "fetched_at": "2026-12-07T01:40:39Z",
+      "note": "{\"status\":{\"timestamp\":\"2026-12-07T01:40:39.844Z\",\"error_code\":401,\"error_message\":\"Requests without API key are not all"
+    },
+    {
+      "key": "pools.solve.p1",
+      "label": "Solve pool list, page 1 (geckoterminal)",
+      "value": 1,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus/pools?page=1",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:42Z",
+      "note": "page read"
+    },
+    {
+      "key": "pools.solve",
+      "label": "Solve pool snapshot",
+      "value": 1,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus/pools?page=1",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:42Z",
+      "note": "the token's own pool list, read to the end (one page); 1 pool(s); pages read: p1 [E6]"
     },
     {
       "key": "price.solve",
       "label": "Solve price",
-      "value": null,
+      "value": 0.0001273017366,
+      "unit": "USD",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:44Z",
+      "note": "price table had no usable price; indexer snapshot used"
+    },
+    {
+      "key": "router_liq.solve",
+      "label": "Solve router quote-side liquidity",
+      "value": 6.893924978870612e-08,
       "unit": "USD",
       "source": "jupiter",
-      "endpoint": "/price/v3",
-      "status": 0,
-      "fetched_at": "2026-12-03T05:41:57Z",
-      "note": "no price returned for this mint"
+      "endpoint": "/price/v3 liquidity",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:44Z",
+      "note": "Jupiter's own liquidity figure; a different quantity from indexer TVL"
     },
     {
       "key": "liq.solve",
       "label": "Solve reported liquidity",
-      "value": 206248.6122,
+      "value": 9.45418762283997e-07,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:42Z",
       "note": "1 pool(s), 1 venue(s); pools quoted in another token hold $0"
     },
     {
       "key": "cash.solve",
       "label": "Solve cash-quoted liquidity",
-      "value": 206248.6122,
+      "value": 9.45418762283997e-07,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:42Z",
       "note": "TVL of pools quoted in SOL, USDC or USDT: the part a holder can sell into for a cash asset"
     },
     {
       "key": "vol.solve",
       "label": "Solve 24h volume",
-      "value": 25192904.314262,
+      "value": 0.0,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "pool volume_usd.h24",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:42Z",
       "note": "1 pool(s) summed"
     },
     {
+      "key": "flow.solve.trades",
+      "label": "Solve 24h trades",
+      "value": 0,
+      "unit": "trades",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool transactions.h24",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:42Z",
+      "note": "1 pool(s); buys+sells per pool, summed"
+    },
+    {
+      "key": "flow.solve.wallets",
+      "label": "Solve 24h unique wallets",
+      "value": 0,
+      "unit": "wallets",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool unique wallet counts",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:42Z",
+      "note": "1 pool(s); cross-pool sum, a ceiling only if every pool reported"
+    },
+    {
       "key": "supply.solve",
-      "label": "Solve supply",
-      "value": 1000000000.0,
+      "label": "Solve total supply",
+      "value": 999999746.15584,
       "unit": "tokens",
       "source": "solana-rpc",
       "endpoint": "getTokenSupply",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
-      "note": ""
+      "fetched_at": "2026-12-07T01:40:45Z",
+      "note": "total supply from getTokenSupply, not circulating float"
+    },
+    {
+      "key": "quote.solve.1000",
+      "label": "Solve: sell $1,000",
+      "value": null,
+      "unit": "fraction",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=7855352383308&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:45Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+    },
+    {
+      "key": "quote.solve.3000",
+      "label": "Solve: sell $3,000",
+      "value": null,
+      "unit": "fraction",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=23566057149923&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:45Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+    },
+    {
+      "key": "quote.solve.10000",
+      "label": "Solve: sell $10,000",
+      "value": null,
+      "unit": "fraction",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=78553523833076&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:45Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+    },
+    {
+      "key": "quote.solve.30000",
+      "label": "Solve: sell $30,000",
+      "value": null,
+      "unit": "fraction",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=235660571499226&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:46Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+    },
+    {
+      "key": "quote.solve.100000",
+      "label": "Solve: sell $100,000",
+      "value": null,
+      "unit": "fraction",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=785535238330755&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:46Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+    },
+    {
+      "key": "quote.solve.300000",
+      "label": "Solve: sell $300,000",
+      "value": null,
+      "unit": "fraction",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=2356605714992264&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:46Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+    },
+    {
+      "key": "quote.solve.1000000",
+      "label": "Solve: sell $1,000,000",
+      "value": null,
+      "unit": "fraction",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=7855352383307549&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:47Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+    },
+    {
+      "key": "quote.solve.3000000",
+      "label": "Solve: sell $3,000,000",
+      "value": null,
+      "unit": "fraction",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=DQp7BTxMSEXXfu1tWCWSVXJbXX44dnCT3zBUPL6JDsus&outputMint=So11111111111111111111111111111111111111112&amount=23566057149922648&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:47Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
+    },
+    {
+      "key": "pools_cg.buffett",
+      "label": "Buffett Coingecko pool list",
+      "value": null,
+      "unit": "pools",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9/pools?page=1",
+      "status": 429,
+      "fetched_at": "2026-12-07T01:40:50Z",
+      "note": "Throttled"
+    },
+    {
+      "key": "pools.buffett.p1",
+      "label": "Buffett pool list, page 1 (geckoterminal)",
+      "value": 1,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9/pools?page=1",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:50Z",
+      "note": "page read"
+    },
+    {
+      "key": "pools.buffett",
+      "label": "Buffett pool snapshot",
+      "value": 1,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9/pools?page=1",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:50Z",
+      "note": "the token's own pool list, read to the end (one page); 1 pool(s); pages read: p1 [E25]"
     },
     {
       "key": "price.buffett",
       "label": "Buffett price",
-      "value": 9.380001282249589e-05,
+      "value": 0.0001350253555,
+      "unit": "USD",
+      "source": "geckoterminal",
+      "endpoint": "pool base_token_price_usd",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:50Z",
+      "note": "price table had no usable price; median of 1 pool price(s) used"
+    },
+    {
+      "key": "router_liq.buffett",
+      "label": "Buffett router quote-side liquidity",
+      "value": 6.82672615686704e-08,
       "unit": "USD",
       "source": "jupiter",
-      "endpoint": "/price/v3",
+      "endpoint": "/price/v3 liquidity",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
-      "note": ""
+      "fetched_at": "2026-12-07T01:40:50Z",
+      "note": "Jupiter's own liquidity figure; a different quantity from indexer TVL"
     },
     {
       "key": "liq.buffett",
       "label": "Buffett reported liquidity",
-      "value": 122327.5164,
+      "value": 1.073031714e-06,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:50Z",
       "note": "1 pool(s), 1 venue(s); pools quoted in another token hold $0"
     },
     {
       "key": "cash.buffett",
       "label": "Buffett cash-quoted liquidity",
-      "value": 122327.5164,
+      "value": 1.073031714e-06,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:50Z",
       "note": "TVL of pools quoted in SOL, USDC or USDT: the part a holder can sell into for a cash asset"
     },
     {
       "key": "vol.buffett",
       "label": "Buffett 24h volume",
-      "value": 20609635.1222963,
+      "value": 0.0,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "pool volume_usd.h24",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:50Z",
       "note": "1 pool(s) summed"
     },
     {
+      "key": "flow.buffett.trades",
+      "label": "Buffett 24h trades",
+      "value": 0,
+      "unit": "trades",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool transactions.h24",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:50Z",
+      "note": "1 pool(s); buys+sells per pool, summed"
+    },
+    {
+      "key": "flow.buffett.wallets",
+      "label": "Buffett 24h unique wallets",
+      "value": 0,
+      "unit": "wallets",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool unique wallet counts",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:50Z",
+      "note": "1 pool(s); cross-pool sum, a ceiling only if every pool reported"
+    },
+    {
       "key": "supply.buffett",
-      "label": "Buffett supply",
-      "value": 1000000000.0,
+      "label": "Buffett total supply",
+      "value": 999999074.206996,
       "unit": "tokens",
       "source": "solana-rpc",
       "endpoint": "getTokenSupply",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": ""
+      "fetched_at": "2026-12-07T01:40:55Z",
+      "note": "total supply from getTokenSupply, not circulating float"
     },
     {
       "key": "quote.buffett.1000",
       "label": "Buffett: sell $1,000",
-      "value": 0.03337442036440637,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=10660979352875&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $966; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=7406016420375&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:55Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.buffett.3000",
       "label": "Buffett: sell $3,000",
-      "value": 0.06322759579372467,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=31982938058624&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $2,808; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=22218049261126&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:56Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.buffett.10000",
       "label": "Buffett: sell $10,000",
-      "value": 0.15460901644524006,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=106609793528746&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $8,447; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=74060164203752&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:56Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.buffett.30000",
       "label": "Buffett: sell $30,000",
-      "value": 0.3393506422273777,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=319829380586238&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $19,817; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=222180492611256&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:56Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.buffett.100000",
       "label": "Buffett: sell $100,000",
-      "value": 0.6252423504769166,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=1066097935287458&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $37,472; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=740601642037521&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:57Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.buffett.300000",
       "label": "Buffett: sell $300,000",
-      "value": 0.8324289130021945,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=3198293805862376&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $50,266; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=2221804926112563&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:57Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.buffett.1000000",
       "label": "Buffett: sell $1,000,000",
-      "value": 0.9429057728482909,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=10660979352874584&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $57,088; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=7406016420375209&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:57Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.buffett.3000000",
       "label": "Buffett: sell $3,000,000",
-      "value": 0.9802008269600667,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=31982938058623756&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $59,391; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=B31XHbSzdex5vTMC9AVNLBq8kjk5bPbPZAkgzUEz6Cf9&outputMint=So11111111111111111111111111111111111111112&amount=22218049261125624&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:40:58Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
-      "key": "depth.buffett",
-      "label": "Buffett depth at -5%",
-      "value": 2003.7862476510313,
-      "unit": "USD",
-      "source": "jupiter",
-      "endpoint": "derived from measured quotes",
+      "key": "pools_cg.qern",
+      "label": "Qern Coingecko pool list",
+      "value": null,
+      "unit": "pools",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD/pools?page=1",
+      "status": 401,
+      "fetched_at": "2026-12-07T01:41:01Z",
+      "note": "{\"status\":{\"timestamp\":\"2026-12-07T01:41:01.176Z\",\"error_code\":401,\"error_message\":\"Requests without API key are not all"
+    },
+    {
+      "key": "pools.qern.p1",
+      "label": "Qern pool list, page 1 (geckoterminal)",
+      "value": 1,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "$2,004 (bracketed by measured quotes)"
+      "fetched_at": "2026-12-07T01:41:01Z",
+      "note": "page read"
+    },
+    {
+      "key": "pools.qern",
+      "label": "Qern pool snapshot",
+      "value": 1,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD/pools?page=1",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:01Z",
+      "note": "the token's own pool list, read to the end (one page); 1 pool(s); pages read: p1 [E44]"
     },
     {
       "key": "price.qern",
       "label": "Qern price",
-      "value": 0.00023264121577331207,
+      "value": 9.062381689e-05,
+      "unit": "USD",
+      "source": "geckoterminal",
+      "endpoint": "pool base_token_price_usd",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:01Z",
+      "note": "price table had no usable price; median of 1 pool price(s) used"
+    },
+    {
+      "key": "router_liq.qern",
+      "label": "Qern router quote-side liquidity",
+      "value": 6.82672615686704e-08,
       "unit": "USD",
       "source": "jupiter",
-      "endpoint": "/price/v3",
+      "endpoint": "/price/v3 liquidity",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
-      "note": ""
+      "fetched_at": "2026-12-07T01:41:01Z",
+      "note": "Jupiter's own liquidity figure; a different quantity from indexer TVL"
     },
     {
       "key": "liq.qern",
       "label": "Qern reported liquidity",
-      "value": 197761.8961,
+      "value": 0.0058,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
+      "fetched_at": "2026-12-07T01:41:01Z",
       "note": "1 pool(s), 1 venue(s); pools quoted in another token hold $0"
     },
     {
       "key": "cash.qern",
       "label": "Qern cash-quoted liquidity",
-      "value": 197761.8961,
+      "value": 0.0058,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
+      "fetched_at": "2026-12-07T01:41:01Z",
       "note": "TVL of pools quoted in SOL, USDC or USDT: the part a holder can sell into for a cash asset"
     },
     {
       "key": "vol.qern",
       "label": "Qern 24h volume",
-      "value": 20891291.3441792,
+      "value": 0.0,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "pool volume_usd.h24",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
+      "fetched_at": "2026-12-07T01:41:01Z",
       "note": "1 pool(s) summed"
     },
     {
+      "key": "flow.qern.trades",
+      "label": "Qern 24h trades",
+      "value": 0,
+      "unit": "trades",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool transactions.h24",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:01Z",
+      "note": "1 pool(s); buys+sells per pool, summed"
+    },
+    {
+      "key": "flow.qern.wallets",
+      "label": "Qern 24h unique wallets",
+      "value": 0,
+      "unit": "wallets",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool unique wallet counts",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:01Z",
+      "note": "1 pool(s); cross-pool sum, a ceiling only if every pool reported"
+    },
+    {
       "key": "supply.qern",
-      "label": "Qern supply",
-      "value": 999999970.871869,
+      "label": "Qern total supply",
+      "value": 999999071.871009,
       "unit": "tokens",
       "source": "solana-rpc",
       "endpoint": "getTokenSupply",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": ""
+      "fetched_at": "2026-12-07T01:41:06Z",
+      "note": "total supply from getTokenSupply, not circulating float"
     },
     {
       "key": "quote.qern.1000",
       "label": "Qern: sell $1,000",
-      "value": 0.023986237215035594,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=4298464468886&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $976; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=11034626815750&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:41:06Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.qern.3000",
       "label": "Qern: sell $3,000",
-      "value": 0.04305488503764707,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=12895393406658&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $2,869; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=33103880447250&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:41:07Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.qern.10000",
       "label": "Qern: sell $10,000",
-      "value": 0.1043030518294361,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=42984644688859&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $8,952; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=110346268157499&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:41:07Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.qern.30000",
       "label": "Qern: sell $30,000",
-      "value": 0.24277531319445975,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=128953934066577&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $22,705; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=331038804472496&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:41:07Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.qern.100000",
       "label": "Qern: sell $100,000",
-      "value": 0.5086118596905262,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=429846446888590&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $49,113; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=1103462681574987&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:41:08Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.qern.300000",
       "label": "Qern: sell $300,000",
-      "value": 0.7546944762331961,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=1289539340665770&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $73,553; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=3310388044724962&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:41:08Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.qern.1000000",
       "label": "Qern: sell $1,000,000",
-      "value": 0.9108876704806684,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=4298464468885900&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $89,065; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=11034626815749870&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:41:08Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
       "key": "quote.qern.3000000",
       "label": "Qern: sell $3,000,000",
-      "value": 0.9683912113150838,
+      "value": null,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=12895393406657702&slippageBps=500",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "proceeds $94,776; route Pump.fun Amm"
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6w1ocgzqwa862dmjE4bW3BwMM62QbhUxqayg8weVjkUD&outputMint=So11111111111111111111111111111111111111112&amount=33103880447249612&slippageBps=500",
+      "status": 400,
+      "fetched_at": "2026-12-07T01:41:09Z",
+      "note": "{\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}"
     },
     {
-      "key": "depth.qern",
-      "label": "Qern depth at -5%",
-      "value": 3677.0098400907555,
-      "unit": "USD",
-      "source": "jupiter",
-      "endpoint": "derived from measured quotes",
+      "key": "pools_cg.stonk",
+      "label": "STONK Coingecko pool list",
+      "value": null,
+      "unit": "pools",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=1",
+      "status": 429,
+      "fetched_at": "2026-12-07T01:41:17Z",
+      "note": "{\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/a"
+    },
+    {
+      "key": "pools.stonk.p1",
+      "label": "STONK pool list, page 1 (geckoterminal)",
+      "value": 20,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:58Z",
-      "note": "$3,677 (bracketed by measured quotes)"
+      "fetched_at": "2026-12-07T01:41:17Z",
+      "note": "page read"
+    },
+    {
+      "key": "pools.stonk.p2",
+      "label": "STONK pool list, page 2 (geckoterminal)",
+      "value": null,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=2",
+      "status": 429,
+      "fetched_at": "2026-12-07T01:41:22Z",
+      "note": "page 2 of the token's pool list answered 429 rate limited ({\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/a); the pages read before it are summed as a floor, not a total"
+    },
+    {
+      "key": "pools.stonk",
+      "label": "STONK pool snapshot",
+      "value": 20,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=1",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:17Z",
+      "note": "the token's own pool list, one page, not to the end (page 2 of the token's pool list answered 429 rate limited); 20 pool(s); pages read: p1 [E63]"
     },
     {
       "key": "price.stonk",
       "label": "STONK price",
-      "value": 0.062115502761473415,
+      "value": 0.04870401796680393,
       "unit": "USD",
       "source": "jupiter",
       "endpoint": "/price/v3",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:39Z",
       "note": ""
+    },
+    {
+      "key": "router_liq.stonk",
+      "label": "STONK router quote-side liquidity",
+      "value": 1666856.6195932804,
+      "unit": "USD",
+      "source": "jupiter",
+      "endpoint": "/price/v3 liquidity",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:39Z",
+      "note": "Jupiter's own liquidity figure; a different quantity from indexer TVL"
     },
     {
       "key": "liq.stonk",
       "label": "STONK reported liquidity",
-      "value": 122607441.6912,
+      "value": 2866355.0537,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "20 pool(s), 1 venue(s); pools quoted in another token hold $120,742,952"
+      "fetched_at": "2026-12-07T01:41:17Z",
+      "note": "20 pool(s), 5 venue(s); pools quoted in another token hold $1,298,420 §; incomplete: page 2 of the token's pool list answered 429 rate limited"
     },
     {
       "key": "cash.stonk",
       "label": "STONK cash-quoted liquidity",
-      "value": 1864490.1401999998,
+      "value": 1567935.4467,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
+      "fetched_at": "2026-12-07T01:41:17Z",
       "note": "TVL of pools quoted in SOL, USDC or USDT: the part a holder can sell into for a cash asset"
     },
     {
       "key": "offquote.stonk",
       "label": "STONK TVL quoted in another token",
-      "value": 120742951.551,
+      "value": 1298419.607,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
+      "fetched_at": "2026-12-07T01:41:17Z",
       "note": "TVL of pools whose quote side is another token; excluded from the cash basis"
     },
     {
       "key": "vol.stonk",
       "label": "STONK 24h volume",
-      "value": 23379730.430673752,
+      "value": 3034529.3529718793,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "pool volume_usd.h24",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "20 pool(s) summed"
+      "fetched_at": "2026-12-07T01:41:17Z",
+      "note": "20 pool(s) summed; floor, not a complete total (page 2 of the token's pool list answered 429 rate limited)"
+    },
+    {
+      "key": "flow.stonk.trades",
+      "label": "STONK 24h trades",
+      "value": 51377,
+      "unit": "trades",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool transactions.h24",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:17Z",
+      "note": "20 pool(s); buys+sells per pool, summed"
+    },
+    {
+      "key": "flow.stonk.wallets",
+      "label": "STONK 24h unique wallets",
+      "value": 12389,
+      "unit": "wallets",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool unique wallet counts",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:17Z",
+      "note": "20 pool(s) read and the list was not read to its end; the sum is over the pools read, so it is neither a ceiling nor a floor"
     },
     {
       "key": "mcap.stonk",
       "label": "STONK market cap",
-      "value": 47665942.6507755,
+      "value": 37134753.4099935,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "pool market_cap_usd",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
+      "fetched_at": "2026-12-07T01:41:17Z",
       "note": "indexer value; zero/absent for most new tokens"
     },
     {
       "key": "supply.stonk",
-      "label": "STONK supply",
-      "value": 763430672.1890254,
+      "label": "STONK total supply",
+      "value": 759857047.2990215,
       "unit": "tokens",
       "source": "solana-rpc",
       "endpoint": "getTokenSupply",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": ""
+      "fetched_at": "2026-12-07T01:41:22Z",
+      "note": "total supply from getTokenSupply, not circulating float"
     },
     {
       "key": "quote.stonk.1000",
       "label": "STONK: sell $1,000",
-      "value": 0.00287898328048215,
+      "value": 0.006975651516938264,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=16099040586374&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=20532186906665&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "proceeds $997; route Meteora DLMM"
+      "fetched_at": "2026-12-07T01:41:22Z",
+      "note": "proceeds $997; route Meteora DLMM > Raydium CLMM > Whirlpool > BisonFi"
     },
     {
       "key": "quote.stonk.3000",
       "label": "STONK: sell $3,000",
-      "value": 0.002583134573701095,
+      "value": 0.008180954790994973,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=48297121759123&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=61596560719996&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "proceeds $2,991; route Meteora DLMM > Whirlpool > Raydium CLMM"
+      "fetched_at": "2026-12-07T01:41:23Z",
+      "note": "proceeds $2,988; route Raydium CLMM > Meteora DLMM > Whirlpool > BisonFi"
     },
     {
       "key": "quote.stonk.10000",
       "label": "STONK: sell $10,000",
-      "value": 0.006734794517349821,
+      "value": 0.014589850192621243,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=160990405863742&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=205321869066652&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "proceeds $9,928; route Meteora DLMM > Whirlpool"
+      "fetched_at": "2026-12-07T01:41:23Z",
+      "note": "proceeds $9,896; route Meteora DLMM > Raydium CLMM > Hadron > Whirlpool"
     },
     {
       "key": "quote.stonk.30000",
       "label": "STONK: sell $30,000",
-      "value": 0.019121267571402395,
+      "value": 0.025442742353654967,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=482971217591226&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=615965607199957&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "proceeds $29,457; route Whirlpool > Meteora DLMM > BisonFi"
+      "fetched_at": "2026-12-07T01:41:23Z",
+      "note": "proceeds $29,361; route Whirlpool > Raydium CLMM > Scorch > Meteora DLMM"
     },
     {
       "key": "quote.stonk.100000",
       "label": "STONK: sell $100,000",
-      "value": 0.05405432846648577,
+      "value": 0.06130126431070615,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=1609904058637421&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=2053218690666524&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "proceeds $94,694; route Meteora DLMM > BisonFi > Whirlpool"
+      "fetched_at": "2026-12-07T01:41:24Z",
+      "note": "proceeds $94,269; route Meteora DLMM > Whirlpool > Raydium CLMM"
     },
     {
       "key": "quote.stonk.300000",
       "label": "STONK: sell $300,000",
-      "value": 0.1374514334637081,
+      "value": 0.15162754440514772,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=4829712175912264&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=6159656071999570&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "proceeds $259,036; route Whirlpool > Meteora DLMM > BisonFi"
+      "fetched_at": "2026-12-07T01:41:24Z",
+      "note": "proceeds $255,595; route Whirlpool > Raydium CLMM > Meteora DLMM"
     },
     {
       "key": "quote.stonk.1000000",
       "label": "STONK: sell $1,000,000",
-      "value": 0.6252434249478599,
+      "value": 0.5621751450292338,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=16099040586374212&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=20532186906665236&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "proceeds $375,150; route Meteora DLMM > Manifest > Whirlpool"
+      "fetched_at": "2026-12-07T01:41:24Z",
+      "note": "proceeds $439,688; route Whirlpool > Raydium CLMM > WhaleStreet > BisonFi"
     },
     {
       "key": "quote.stonk.3000000",
       "label": "STONK: sell $3,000,000",
-      "value": 0.9974170196356995,
+      "value": 0.8221106045765734,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=48297121759122640&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx&outputMint=So11111111111111111111111111111111111111112&amount=61596560719995696&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "proceeds $7,757; route Manifest"
+      "fetched_at": "2026-12-07T01:41:25Z",
+      "note": "proceeds $535,940; route Raydium CLMM > Scorch > Whirlpool"
     },
     {
       "key": "depth.stonk",
-      "label": "STONK depth at -5%",
-      "value": 91362.98156692547,
+      "label": "STONK depth at ≤5% price impact",
+      "value": 75654.13571791649,
       "unit": "USD",
       "source": "jupiter",
       "endpoint": "derived from measured quotes",
+      "status": "derived",
+      "fetched_at": "2026-12-07T01:41:25Z",
+      "note": "interpolated between [E79] and [E80]; this size was never quoted"
+    },
+    {
+      "key": "pools_cg.ant",
+      "label": "ANT Coingecko pool list",
+      "value": null,
+      "unit": "pools",
+      "source": "coingecko",
+      "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=1",
+      "status": 429,
+      "fetched_at": "2026-12-07T01:41:33Z",
+      "note": "{\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/a"
+    },
+    {
+      "key": "pools.ant.p1",
+      "label": "ANT pool list, page 1 (geckoterminal)",
+      "value": 20,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:59Z",
-      "note": "$91,363 (bracketed by measured quotes)"
+      "fetched_at": "2026-12-07T01:41:33Z",
+      "note": "page read"
+    },
+    {
+      "key": "pools.ant.p2",
+      "label": "ANT pool list, page 2 (geckoterminal)",
+      "value": 20,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=2",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:38Z",
+      "note": "page read"
+    },
+    {
+      "key": "pools.ant.p3",
+      "label": "ANT pool list, page 3 (geckoterminal)",
+      "value": null,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=3",
+      "status": 429,
+      "fetched_at": "2026-12-07T01:41:43Z",
+      "note": "page 3 of the token's pool list answered 429 rate limited ({\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/a); the pages read before it are summed as a floor, not a total"
+    },
+    {
+      "key": "pools.ant",
+      "label": "ANT pool snapshot",
+      "value": 40,
+      "unit": "pools",
+      "source": "geckoterminal",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=1",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:33Z",
+      "note": "the token's own pool list, 2 page(s) read, not to the end (page 3 of the token's pool list answered 429 rate limited); 40 pool(s); pages read: p1 [E86], p2 [E87]"
     },
     {
       "key": "price.ant",
       "label": "ANT price",
-      "value": 112.84536093618783,
+      "value": 126.54447855143184,
       "unit": "USD",
       "source": "jupiter",
       "endpoint": "/price/v3",
       "status": 200,
-      "fetched_at": "2026-12-03T05:41:57Z",
+      "fetched_at": "2026-12-07T01:40:39Z",
       "note": ""
+    },
+    {
+      "key": "router_liq.ant",
+      "label": "ANT router quote-side liquidity",
+      "value": 3317214.07840707,
+      "unit": "USD",
+      "source": "jupiter",
+      "endpoint": "/price/v3 liquidity",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:40:39Z",
+      "note": "Jupiter's own liquidity figure; a different quantity from indexer TVL"
     },
     {
       "key": "liq.ant",
       "label": "ANT reported liquidity",
-      "value": 6438418.8008,
+      "value": 5606720.096,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "20 pool(s), 1 venue(s); pools quoted in another token hold $800,895"
+      "fetched_at": "2026-12-07T01:41:33Z",
+      "note": "40 pool(s), 10 venue(s); pools quoted in another token hold $808,544 §; incomplete: page 3 of the token's pool list answered 429 rate limited"
     },
     {
       "key": "cash.ant",
       "label": "ANT cash-quoted liquidity",
-      "value": 5637523.9003,
+      "value": 4798175.647100001,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
+      "fetched_at": "2026-12-07T01:41:33Z",
       "note": "TVL of pools quoted in SOL, USDC or USDT: the part a holder can sell into for a cash asset"
     },
     {
       "key": "offquote.ant",
       "label": "ANT TVL quoted in another token",
-      "value": 800894.9005000005,
+      "value": 808544.4488999993,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe/pools?page=1",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
+      "fetched_at": "2026-12-07T01:41:33Z",
       "note": "TVL of pools whose quote side is another token; excluded from the cash basis"
     },
     {
       "key": "vol.ant",
       "label": "ANT 24h volume",
-      "value": 41961009.720224336,
+      "value": 6939944.68795104,
       "unit": "USD",
       "source": "geckoterminal",
       "endpoint": "pool volume_usd.h24",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "20 pool(s) summed"
+      "fetched_at": "2026-12-07T01:41:33Z",
+      "note": "40 pool(s) summed; floor, not a complete total (page 3 of the token's pool list answered 429 rate limited)"
+    },
+    {
+      "key": "flow.ant.trades",
+      "label": "ANT 24h trades",
+      "value": 56985,
+      "unit": "trades",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool transactions.h24",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:33Z",
+      "note": "40 pool(s); buys+sells per pool, summed"
+    },
+    {
+      "key": "flow.ant.wallets",
+      "label": "ANT 24h unique wallets",
+      "value": 9075,
+      "unit": "wallets",
+      "source": "geckoterminal",
+      "endpoint": "sum of pool unique wallet counts",
+      "status": 200,
+      "fetched_at": "2026-12-07T01:41:33Z",
+      "note": "40 pool(s) read and the list was not read to its end; the sum is over the pools read, so it is neither a ceiling nor a floor"
     },
     {
       "key": "supply.ant",
-      "label": "ANT supply",
-      "value": 39409.075662,
+      "label": "ANT total supply",
+      "value": 43731.892632,
       "unit": "tokens",
       "source": "solana-rpc",
       "endpoint": "getTokenSupply",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": ""
+      "fetched_at": "2026-12-07T01:41:43Z",
+      "note": "total supply from getTokenSupply, not circulating float"
     },
     {
       "key": "quote.ant.1000",
@@ -1370,10 +1948,10 @@
       "value": 0.0,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=8861685&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=7902360&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "proceeds $999; route Meteora DLMM"
+      "fetched_at": "2026-12-07T01:41:43Z",
+      "note": "proceeds $999; route GoonFi V2"
     },
     {
       "key": "quote.ant.3000",
@@ -1381,112 +1959,112 @@
       "value": 0.0,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=26585054&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=23707079&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "proceeds $2,997; route Meteora DLMM > GoonFi V2"
+      "fetched_at": "2026-12-07T01:41:44Z",
+      "note": "proceeds $2,995; route Whirlpool > GoonFi V2 > Manifest"
     },
     {
       "key": "quote.ant.10000",
       "label": "ANT: sell $10,000",
-      "value": 0.0,
+      "value": 0.00021330098649616805,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=88616846&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=79023598&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "proceeds $9,989; route GoonFi V2 > Meteora DLMM"
+      "fetched_at": "2026-12-07T01:41:44Z",
+      "note": "proceeds $9,981; route Archer > Whirlpool > GoonFi V2"
     },
     {
       "key": "quote.ant.30000",
       "label": "ANT: sell $30,000",
-      "value": 0.0,
+      "value": 0.0009797160108521213,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=265850539&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=237070794&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "proceeds $29,951; route Meteora DLMM > GoonFi V2"
+      "fetched_at": "2026-12-07T01:41:44Z",
+      "note": "proceeds $29,920; route Meteora DLMM > GoonFi V2"
     },
     {
       "key": "quote.ant.100000",
       "label": "ANT: sell $100,000",
-      "value": 0.0012078653090619132,
+      "value": 0.0028990635095301784,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=886168462&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=790235980&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "proceeds $99,669; route Raydium CLMM > Meteora DLMM > GoonFi V2"
+      "fetched_at": "2026-12-07T01:41:45Z",
+      "note": "proceeds $99,541; route Raydium CLMM > GoonFi V2 > Meteora DLMM"
     },
     {
       "key": "quote.ant.300000",
       "label": "ANT: sell $300,000",
-      "value": 0.006412917329997109,
+      "value": 0.01187391946956046,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=2658505387&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=2370707939&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "proceeds $297,450; route Meteora DLMM > GoonFi V2 > Raydium CLMM"
+      "fetched_at": "2026-12-07T01:41:45Z",
+      "note": "proceeds $295,936; route Raydium CLMM > GoonFi V2 > Meteora DLMM"
     },
     {
       "key": "quote.ant.1000000",
       "label": "ANT: sell $1,000,000",
-      "value": 0.03618841481803599,
+      "value": 0.06190915099208989,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=8861684625&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=7902359798&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:00Z",
-      "note": "proceeds $961,788; route Meteora DLMM > Raydium CLMM"
+      "fetched_at": "2026-12-07T01:41:45Z",
+      "note": "proceeds $936,504; route Raydium CLMM > Meteora DLMM"
     },
     {
       "key": "quote.ant.3000000",
       "label": "ANT: sell $3,000,000",
-      "value": 0.1320371445802649,
+      "value": 0.17653722283671408,
       "unit": "fraction",
       "source": "jupiter",
-      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=26585053875&slippageBps=500",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote?inputMint=ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=23707079395&slippageBps=500",
       "status": 200,
-      "fetched_at": "2026-12-03T05:42:01Z",
-      "note": "proceeds $2,598,421; route Meteora DLMM > Raydium CLMM"
+      "fetched_at": "2026-12-07T01:41:46Z",
+      "note": "proceeds $2,465,682; route Raydium CLMM > GoonFi V2 > Meteora DLMM"
     },
     {
       "key": "depth.ant",
-      "label": "ANT depth at -5%",
-      "value": 1315736.6034893685,
+      "label": "ANT depth at ≤5% price impact",
+      "value": 855758.0215508126,
       "unit": "USD",
       "source": "jupiter",
       "endpoint": "derived from measured quotes",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:42:01Z",
-      "note": "$1,315,737 (bracketed by measured quotes)"
+      "status": "derived",
+      "fetched_at": "2026-12-07T01:41:46Z",
+      "note": "interpolated between [E104] and [E105]; this size was never quoted"
     },
     {
       "key": "cg.new_pools",
       "label": "Coingecko new pools",
-      "value": 20,
+      "value": null,
       "unit": "pools",
       "source": "coingecko",
-      "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:42:01Z",
-      "note": ""
+      "endpoint": "/onchain/networks/solana/new_pools",
+      "status": 429,
+      "fetched_at": "2026-12-07T01:41:54Z",
+      "note": "{\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/a"
     },
     {
-      "key": "cg.new_pools.thin",
-      "label": "new pools under $1k reserve",
-      "value": 4,
-      "unit": "pools",
+      "key": "context.markets",
+      "label": "Coingecko market context",
+      "value": null,
+      "unit": "coins",
       "source": "coingecko",
-      "endpoint": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools",
-      "status": 200,
-      "fetched_at": "2026-12-03T05:42:01Z",
-      "note": "threshold $1,000"
+      "endpoint": "/coins/markets",
+      "status": 429,
+      "fetched_at": "2026-12-07T01:42:04Z",
+      "note": "{\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/a"
     }
   ],
   "notes": [
-    "pool universe read from coingecko (20 pools)"
+    "pool universe read from geckoterminal (40 pools)"
   ]
 }

@@ -20,9 +20,14 @@ class ImpactTests(unittest.TestCase):
         self.assertLessEqual(amm.impact_for_size(10**12, 1_000), 1.0)
         self.assertLess(amm.impact_for_size(10**9, 1_000), 1.0)
 
-    def test_selling_the_whole_reserve_is_four_fifths_price_drop(self):
-        # S/Q = 1  ->  1 - 1/4 = 0.75
-        self.assertAlmostEqual(amm.impact_for_size(1_000, 1_000), 0.75)
+    def test_selling_the_whole_reserve_is_half_the_effective_price(self):
+        # S/Q = 1  ->  execution price is half the mid price
+        self.assertAlmostEqual(amm.impact_for_size(1_000, 1_000), 0.5)
+
+    def test_impact_is_the_discount_against_the_mid_price(self):
+        # v6: Jupiter's priceImpactPct is the execution price's shortfall against
+        # the mid price, not the price drop after the trade (which is ~2x).
+        self.assertAlmostEqual(amm.impact_for_size(5_263, 100_000), 0.05, places=4)
 
     def test_impact_scales_with_relative_size(self):
         small = amm.impact_for_size(1_000, 100_000)
@@ -92,10 +97,10 @@ class ProceedsTests(unittest.TestCase):
 
 
 class DepthShareTests(unittest.TestCase):
-    def test_five_percent_is_about_1_3_percent_of_balanced_tvl(self):
+    def test_five_percent_is_about_2_6_percent_of_balanced_tvl(self):
         share = amm.depth_share_of_tvl(0.05, 0.5)
-        self.assertAlmostEqual(share, 0.5 * ((0.95 ** -0.5) - 1), places=12)
-        self.assertAlmostEqual(share, 0.01298, places=4)
+        self.assertAlmostEqual(share, 0.5 * (0.05 / 0.95), places=12)
+        self.assertAlmostEqual(share, 0.02632, places=4)
 
     def test_full_quote_side_doubles_it(self):
         self.assertAlmostEqual(amm.depth_share_of_tvl(0.05, 1.0), 2 * amm.depth_share_of_tvl(0.05, 0.5))

@@ -2,7 +2,7 @@
 
 The package answers one question with measurement instead of belief:
 
-    For a token that trades on Solana, how many dollars can leave before the
+    For a token that trades on Solana, how many dollars could leave before the
     price falls 5%?
 
 `TVL` is not that number: it counts both sides of a pool, it is reported by
@@ -12,5 +12,5 @@ quotes at increasing sizes, then publishes the gap between what the market
 reports and what it will actually absorb.
 """
 
-__version__ = "0.3.0"
+__version__ = "0.6.10"
 __all__ = ["__version__"]

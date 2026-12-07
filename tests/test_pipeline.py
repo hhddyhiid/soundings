@@ -58,7 +58,9 @@ class DemoBuildTests(unittest.TestCase):
     def test_every_token_has_a_bracketed_depth(self):
         for token in self.result.report.tokens:
             self.assertIsNotNone(token.depth)
-            self.assertEqual(token.depth.method, "measured", token.token.symbol)
+            # v6.1 (G1): a bracketed crossing is "interpolated": its size sits
+            # between two measured quotes and was never quoted itself.
+            self.assertEqual(token.depth.method, "interpolated", token.token.symbol)
 
     def test_headline_is_a_sentence_with_numbers(self):
         headline = self.result.report.headline
@@ -178,7 +180,10 @@ class DegradationTests(unittest.TestCase):
 
             stonk = next(t for t in result.report.tokens if t.token.symbol == "STONK")
             self.assertIsNone(stonk.cash_liquidity_usd)  # unknown, never 0
-            self.assertIsNotNone(stonk.reported_liquidity_usd)  # router fallback
+            # The router's quote-side liquidity is kept as its own field; it is
+            # not indexer TVL and must not fill that column (S-P2-18 follow-up).
+            self.assertIsNone(stonk.reported_liquidity_usd)
+            self.assertIsNotNone(stonk.router_liquidity_usd)
             self.assertIn("cash.stonk", result.ledger)
             self.assertIsNone(result.ledger.value("cash.stonk"))
             self.assertNotEqual(result.ledger.status("cash.stonk"), 200)
@@ -187,7 +192,7 @@ class DegradationTests(unittest.TestCase):
             text = render_markdown(result)
             row = next(line for line in text.splitlines() if line.startswith("| **STONK**"))
             self.assertIn("n/a", row)
-            self.assertIn("no indexer pool matched", text)
+            self.assertIn("pool snapshot unavailable", text)
 
     def test_reported_tvl_never_enters_the_cash_headline(self):
         """S-P1-10: the review's own command, asserted on the headline.
@@ -208,12 +213,17 @@ class DegradationTests(unittest.TestCase):
             self.assertEqual(agg.cash_measured_count, 4)
             self.assertEqual(agg.unmeasured_cash_symbols, ["STONK"])
             self.assertAlmostEqual(agg.total_basis_liquidity_usd, available)
-            self.assertLess(agg.total_basis_liquidity_usd, agg.total_basis_including_unmeasured_usd)
+            # v6.1 (G2): STONK's reported TVL is unknown this run, so the
+            # "including unmeasured" figure is unknown too — not silently equal
+            # to the basis as if the missing figure were zero.
+            self.assertIsNone(agg.total_basis_including_unmeasured_usd)
 
             headline = result.report.headline
             self.assertIn("4 of 5 tokens", headline)
             self.assertIn("STONK", headline)
-            self.assertNotIn(f"${agg.total_basis_including_unmeasured_usd:,.0f}", headline)
+            self.assertIn(f"${agg.total_basis_liquidity_usd:,.0f}", headline)
+            # The reported figure STONK's row used to contribute is not there.
+            self.assertNotIn(f"${agg.total_reported_liquidity_usd + 2_228_000:,.0f}", headline)
 
             stonk = next(t for t in result.report.tokens if t.token.symbol == "STONK")
             self.assertIsNotNone(stonk.depth)  # its exit is still measured...
@@ -229,10 +239,16 @@ class DegradationTests(unittest.TestCase):
             drop_fixture(fixtures, "gt.token_pools.solve")
             result = build_report(Settings(mode="offline", fixture_dir=fixtures), symbols=["Solve"])
             token = result.report.tokens[0]
-            # Solve is on the front page, so its footprint is still readable.
+            # Solve is on the front page, so a pool is sighted — but a sample
+            # is not the token's full list, so no liquidity total is claimed.
             self.assertGreater(token.pool_count, 0)
-            self.assertEqual(result.ledger.status("cash.solve"), 200)
-            self.assertIn("n/a", render_markdown(result))
+            self.assertFalse(token.pools_complete)
+            self.assertIsNone(token.cash_liquidity_usd)
+            self.assertIsNone(token.reported_liquidity_usd)
+            self.assertEqual(result.ledger.status("cash.solve"), -2)
+            text = render_markdown(result)
+            self.assertIn("pool snapshot unavailable", text)
+            self.assertIn("n/a", text)
 
 
 class PriceFallbackTests(unittest.TestCase):
@@ -292,7 +308,10 @@ class PriceFallbackTests(unittest.TestCase):
             self.assertIsNone(token.depth)
             self.assertEqual(result.ledger.status("price.solve"), 0)
             self.assertIn("no ladder for: Solve", "\n".join(result.report.warnings))
-            self.assertIn("could not be measured", render_markdown(result))
+            #: v6.6 (Z2): the token's TVL and volume *were* read; only its depth is
+            #: missing, so the summary says exactly that instead of calling the
+            #: whole token unmeasured.
+            self.assertIn("has no exit-depth figure this run", render_markdown(result))
 
 
 class MintTests(unittest.TestCase):
@@ -366,8 +385,12 @@ class MintTests(unittest.TestCase):
 
         ref = token_from_mint("9abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNP", Silent(), Silent())
         self.assertEqual(ref.symbol, "9abcde")
-        self.assertEqual(ref.decimals, 6)
+        #: v6.2 (H3): no indexer knew the mint, so decimals are unknown — the
+        #: old answer guessed 6, which would have sized every quote in the wrong
+        #: unit.  The note says so instead of claiming a resolution.
+        self.assertIsNone(ref.decimals)
         self.assertIn("no pool snapshot", ref.note)
+        self.assertIn("decimals unknown", ref.note)
 
     def test_nothing_to_measure_is_a_clear_error(self):
         with self.assertRaises(SoundingsError):

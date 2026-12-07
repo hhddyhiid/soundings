@@ -71,6 +71,44 @@ class LicenseTests(unittest.TestCase):
         self.assertIn("Data belongs to its providers", text)
 
 
+class ReadmeClaimsTests(unittest.TestCase):
+    """The README's promises about the product are links to real files/URLs."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = README.read_text(encoding="utf-8")
+
+    def test_the_reference_deployment_is_linked(self):
+        self.assertIn("https://check.amerb.com/soundings/", self.text)
+
+    def test_attribution_links_are_present(self):
+        for url in ("https://www.coingecko.com/en/api", "https://www.geckoterminal.com/",
+                    "https://station.jup.ag/docs/apis/swap-api", "https://solana.com/docs/rpc"):
+            self.assertIn(url, self.text)
+
+    def test_every_document_linked_from_the_readme_exists(self):
+        for target in re.findall(r"\]\((docs/[^)#]+|submission/[^)#]+|CHANGELOG\.md)", self.text):
+            self.assertTrue((ROOT / target).is_file(), f"README links to missing {target}")
+
+    def test_the_demo_video_is_present(self):
+        video = ROOT / "docs" / "assets" / "soundings-demo.mp4"
+        self.assertTrue(video.is_file())
+        self.assertGreater(video.stat().st_size, 500_000)
+
+    def test_the_real_screenshots_exist(self):
+        for name in ("live-desk.png", "live-cards.png", "live-scan.png"):
+            path = ROOT / "docs" / "assets" / name
+            self.assertTrue(path.is_file(), name)
+            self.assertGreater(path.stat().st_size, 20_000, name)
+
+    def test_the_test_count_matches_the_suite(self):
+        # Counted the way unittest counts: every test_ method in tests/*.py.
+        methods = 0
+        for path in (ROOT / "tests").glob("test_*.py"):
+            methods += len(re.findall(r"^\s+def test_", path.read_text(encoding="utf-8"), re.M))
+        self.assertIn(f"{methods} tests", self.text)
+
+
 class CiWorkflowTests(unittest.TestCase):
     """S-P2-13: CI runs the suite and proves the demo is deterministic."""
 
@@ -92,6 +130,20 @@ class CiWorkflowTests(unittest.TestCase):
     def test_readme_advertises_the_workflow(self):
         text = README.read_text(encoding="utf-8")
         self.assertIn("actions/workflows/ci.yml/badge.svg", text)
+
+    def test_python_versions_are_a_matrix(self):
+        self.assertIn('python-version: ["3.10", "3.12"]', self.text)
+
+    def test_compile_and_policy_flags_are_checked(self):
+        self.assertIn("compileall", self.text)
+        self.assertIn("--target 2", self.text)
+
+
+class PackagingTests(unittest.TestCase):
+    def test_package_target_builds_the_new_archive(self):
+        text = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("downloads/soundings-v95.tar.gz", text)
+        self.assertNotIn("hackathon-proto-d", text)
 
 
 if __name__ == "__main__":
